@@ -1,0 +1,498 @@
+/**
+ * DATA ANALYST PORTFOLIO - AHMED NASSER ABDELHAFEZ
+ * Interactive Application Logic & Data Modals
+ */
+
+// Project Data Dictionary for Deep-Dive Modals
+const PROJECT_DETAILS = {
+  superstore: {
+    title: "Superstore EDA & Automated Reporting",
+    badge: "Production OOP Analytics Pipeline",
+    githubUrl: "https://github.com/ahmed-abdelhafez3/superstore-eda-project",
+    subtitle: "End-to-End Object-Oriented EDA on Sample Superstore Dataset (9,994 rows × 21 columns)",
+    overview: "Designed and implemented a reusable, production-ready Python analytics class (`SuperstoreAnalyzer`) to automate the ingestion, statistical cleansing, feature engineering, and KPI visualization of multi-year retail transactions.",
+    metrics: [
+      { label: "Dataset Size", value: "9,994 × 21" },
+      { label: "Memory Reduced", value: "-45.2% (8.51MB → 4.66MB)" },
+      { label: "Key Negative Correlation", value: "-0.86 (Discount vs Profit)" },
+      { label: "Visualizations", value: "9 Exported Charts" }
+    ],
+    pipelineSteps: [
+      { step: "01", title: "Data Ingestion & Downcasting" },
+      { step: "02", title: "Null & Outlier Audit" },
+      { step: "03", title: "Feature Engineering" },
+      { step: "04", title: "Statistical Correlation" },
+      { step: "05", title: "Automated KPI Export" }
+    ],
+    featuresEngineered: [
+      "<strong>Profit Margin:</strong> Calculated dynamic ratio of Net Profit to Total Sales.",
+      "<strong>Shipping Duration:</strong> Computed elapsed delivery latency (Ship Date minus Order Date) in days.",
+      "<strong>Sales Performance Category:</strong> Multi-tiered binning classifying orders into High, Moderate, and Low revenue impact."
+    ],
+    keyFindings: [
+      "Identified an alarming <strong>-0.86 negative correlation</strong> between aggressive discounts (>20%) and profit margin, proving that discounting eroded profitability rather than driving net margins.",
+      "Segment-level analysis revealed the <strong>Consumer segment</strong> generated the highest gross volume (~50%), while the <strong>Corporate segment</strong> delivered the most consistent profit margins.",
+      "Downcasted numerical and object dtypes to categorical and float32/int16, slashing Pandas memory footprint by <strong>45.2%</strong>."
+    ],
+    techStack: ["Python 3.x", "pandas", "numpy", "matplotlib", "seaborn", "OOP Design Patterns"]
+  },
+
+  retail: {
+    title: "RetailAnalyzer — Online Retail Analytics Pipeline",
+    badge: "End-to-End Automated Pipeline",
+    subtitle: "12-Stage Enterprise Pipeline on 541,909 Transactions (UCI Online Retail Dec 2010 – Dec 2011)",
+    overview: "Engineered an industrial-strength analytics pipeline packaged inside the `RetailAnalyzer` class. Incorporates multi-tier exception handling, logging checkpoints, RFM customer segmentation, and two-way relational database synchronization.",
+    metrics: [
+      { label: "Records Ingested", value: "541,909 Rows" },
+      { label: "Pipeline Stages", value: "12 Automated Phases" },
+      { label: "Segmentation", value: "RFM Quintiles" },
+      { label: "Persistence", value: "SQL Server / SQLAlchemy" }
+    ],
+    pipelineSteps: [
+      { step: "01", title: "Database Extract" },
+      { step: "02", title: "Validation & Deduplication" },
+      { step: "03", title: "RFM Calculation" },
+      { step: "04", title: "Cohort Scoring" },
+      { step: "05", title: "SQL Warehouse Load" }
+    ],
+    featuresEngineered: [
+      "<strong>Recency Score:</strong> Days elapsed since the customer's last verified transaction date.",
+      "<strong>Frequency Score:</strong> Total count of unique invoices generated across the 12-month timeline.",
+      "<strong>Monetary Valuation:</strong> Cumulative customer lifetime spend (Quantity × Unit Price).",
+      "<strong>RFM Segment Labels:</strong> Algorithmic segmentation dividing users into 'Champions', 'Loyal Customers', 'At Risk', and 'Lost'."
+    ],
+    keyFindings: [
+      "Top 10% 'Champion' customers generated over <strong>48% of total gross revenue</strong>, demonstrating an intense Pareto distribution.",
+      "Isolated high-cancellation patterns in non-UK European cohorts, pinpointing international shipping friction points.",
+      "Integrated Python logging to disk and console, capturing every transformation step and ensuring idempotency upon re-runs."
+    ],
+    techStack: ["Python", "SQL Server", "SQLAlchemy", "pandas", "RFM Customer Analytics", "pyodbc"]
+  },
+
+  bikesales: {
+    title: "Bike Sales Interactive Executive Dashboard",
+    badge: "Microsoft Excel Analytics & Modeling",
+    subtitle: "Demographic and Behavioral Analysis of Customer Purchasing Patterns",
+    overview: "Built an interactive executive dashboard in Microsoft Excel utilizing multi-dimensional PivotTables, dynamic slicers, and calculated measures to isolate purchase drivers across regional and socio-demographic customer cohorts.",
+    metrics: [
+      { label: "Interactive Slicers", value: "Gender, Region, Education" },
+      { label: "Target Metric", value: "Bike Purchase Decision (Yes/No)" },
+      { label: "Key Driver 1", value: "Age Demographics" },
+      { label: "Key Driver 2", value: "Income Segments" }
+    ],
+    pipelineSteps: [
+      { step: "01", title: "Raw Data Cleaning" },
+      { step: "02", title: "Age Bracket Binning" },
+      { step: "03", title: "PivotTable Models" },
+      { step: "04", title: "Slicer Integration" },
+      { step: "05", title: "Executive Dashboard UX" }
+    ],
+    featuresEngineered: [
+      "<strong>Commute Distance Buckets:</strong> 0-1 Miles, 1-2 Miles, 2-5 Miles, 5-10 Miles, 10+ Miles.",
+      "<strong>Age Group Classification:</strong> Adolescent (<25), Young Adult (25-35), Middle Age (35-54), Senior (55+).",
+      "<strong>Average Income Metrics:</strong> Cross-tabulated by gender and bike purchase status."
+    ],
+    keyFindings: [
+      "<strong>Younger customers (25–35)</strong> demonstrated a meaningfully higher conversion probability compared to older brackets regardless of commute distance.",
+      "<strong>Income is the primary determinant</strong> among male buyers: male purchasers showed an average income 18% higher than non-purchasers.",
+      "Short commute distance (0–1 mile) correlated with higher bike usage, representing an immediate geographic marketing opportunity."
+    ],
+    techStack: ["Microsoft Excel", "PivotTables & PivotCharts", "Interactive Slicers", "XLOOKUP / VLOOKUP", "Nested IF Formulas"]
+  },
+
+  spacetourism: {
+    title: "Space Tourism Bookings — EDA & SQL Cleaning Pipeline",
+    badge: "SQL Server + Python Pipeline",
+    githubUrl: "https://github.com/ahmed-abdelhafez3/space_tourism_bookings",
+    subtitle: "Automated Ingestion, Statistical Outlier Capping, and Warehouse Sanitization",
+    overview: "Engineered an end-to-end Python pipeline connected directly to Microsoft SQL Server via `pyodbc`. Ingests raw reservation data, conducts automated text and date standardization, caps statistical anomalies via Interquartile Range (IQR), and exports the cleaned dataset back to the warehouse.",
+    metrics: [
+      { label: "Raw Records", value: "10,180 Rows" },
+      { label: "Sanitized Records", value: "10,000 Rows" },
+      { label: "Outlier Method", value: "IQR (1.5 × IQR Threshold)" },
+      { label: "Price Correlation", value: "0.12 → 0.84 Post-Clean" }
+    ],
+    pipelineSteps: [
+      { step: "01", title: "SQL Server Extraction" },
+      { step: "02", title: "Missing Imputation & Deduplication" },
+      { step: "03", title: "IQR Outlier Capping" },
+      { step: "04", title: "Correlation Validation" },
+      { step: "05", title: "Export to Production Table" }
+    ],
+    featuresEngineered: [
+      "<strong>Clean Price & Base Cost:</strong> Standardized multi-currency and string notations into uniform numeric floats.",
+      "<strong>Departure Date Normalization:</strong> Converted conflicting date formats into standard ISO 8601 timestamps.",
+      "<strong>Flight Duration & Cabin Tiers:</strong> Categorized seating classes and computed flight duration in hours."
+    ],
+    keyFindings: [
+      "Prior to cleaning, pricing fields had an inconsistent correlation of <strong>0.12</strong> due to extreme outliers and fat-finger entry errors.",
+      "Applying <strong>IQR-based outlier capping</strong> and imputation shifted the price-to-cost correlation to a robust <strong>0.84</strong>, restoring true business relationship validity.",
+      "Exported automated comparison histograms and scatter plots before and after pipeline execution for data auditing."
+    ],
+    techStack: ["Microsoft SQL Server", "Python", "pyodbc", "pandas", "IQR Statistical Capping", "seaborn"]
+  }
+};
+
+// DOM Content Loaded Handler
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initNavbarScroll();
+  initMobileMenu();
+  initProjectFilters();
+  initMetricCounter();
+  initHeroRoleRotator();
+});
+
+/* 1. Navbar Scroll Effect & Active Section Spy */
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section');
+
+  window.addEventListener('scroll', () => {
+    // Background blur elevation
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+
+    // Scroll spy
+    let currentSection = '';
+    const scrollPosition = window.scrollY + 120;
+
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      if (scrollPosition >= top && scrollPosition < top + height) {
+        currentSection = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${currentSection}`) {
+        link.classList.add('active');
+      }
+    });
+  });
+}
+
+/* 2. Mobile Menu Toggle */
+function initMobileMenu() {
+  const toggleBtn = document.getElementById('mobile-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (!toggleBtn || !navLinks) return;
+
+  toggleBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close when a link is clicked
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+    });
+  });
+}
+
+/* 3. Project Filter Buttons */
+function initProjectFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      projectCards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        if (filter === 'all' || categories.includes(filter)) {
+          card.style.display = 'flex';
+          card.style.animation = 'fadeIn 0.4s ease forwards';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+}
+
+/* 4. Animated Metric Counter on Scroll */
+function initMetricCounter() {
+  const banner = document.querySelector('.hero-stats-banner');
+  if (!banner) return;
+
+  let animated = false;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        animateNumber('541909', 541909, 1500, true);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  observer.observe(banner);
+}
+
+function animateNumber(elementDataAttr, target, duration, formatWithCommas) {
+  const el = document.querySelector(`[data-target="${elementDataAttr}"]`);
+  if (!el) return;
+
+  let start = 0;
+  const startTime = performance.now();
+
+  function update(now) {
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out expo
+    const easeProgress = 1 - Math.pow(2, -10 * progress);
+    const current = Math.floor(easeProgress * target);
+
+    el.textContent = formatWithCommas ? current.toLocaleString() : current;
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      el.textContent = formatWithCommas ? target.toLocaleString() : target;
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+/* 5. Project Detail Modal Controls */
+function openProjectModal(projectId) {
+  const project = PROJECT_DETAILS[projectId];
+  if (!project) return;
+
+  const modal = document.getElementById('project-modal');
+  const slot = document.getElementById('modal-content-slot');
+
+  let metricsHtml = project.metrics.map(m => `
+    <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px 14px;">
+      <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">${m.label}</div>
+      <div style="font-size: 1.15rem; font-weight: 700; font-family: var(--font-mono); color: var(--accent-cyan); margin-top: 4px;">${m.value}</div>
+    </div>
+  `).join('');
+
+  let pipelineHtml = project.pipelineSteps.map((p, idx) => `
+    <div class="pipeline-step">
+      <span class="pipeline-step-num">STAGE ${p.step}</span>
+      <span class="pipeline-step-title">${p.title}</span>
+    </div>
+    ${idx < project.pipelineSteps.length - 1 ? '<span class="pipeline-arrow">→</span>' : ''}
+  `).join('');
+
+  let featuresHtml = project.featuresEngineered.map(f => `
+    <li style="font-size: 0.92rem; color: #cbd5e1; margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start;">
+      <span style="color: var(--accent-cyan); font-weight: bold;">•</span>
+      <div>${f}</div>
+    </li>
+  `).join('');
+
+  let findingsHtml = project.keyFindings.map(kf => `
+    <li style="font-size: 0.92rem; color: #cbd5e1; margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start;">
+      <span style="color: var(--accent-emerald); font-weight: bold;">✓</span>
+      <div>${kf}</div>
+    </li>
+  `).join('');
+
+  let techTagsHtml = project.techStack.map(t => `
+    <span class="tech-tag" style="background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.3); color: #7dd3fc; padding: 4px 10px; font-size: 0.8rem;">${t}</span>
+  `).join('');
+
+  slot.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+      <span class="project-context-badge">${project.badge}</span>
+    </div>
+    <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em;">${project.title}</h2>
+    <p style="font-size: 0.96rem; color: var(--accent-cyan); font-family: var(--font-mono); margin-bottom: 18px;">${project.subtitle}</p>
+
+    <div style="background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 24px;">
+      <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.8px; margin-bottom: 8px;">Executive Summary</h4>
+      <p style="font-size: 0.98rem; color: #e2e8f0; line-height: 1.7;">${project.overview}</p>
+    </div>
+
+    <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.8px; margin-bottom: 12px;">Core Project Telemetry</h4>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 24px;">
+      ${metricsHtml}
+    </div>
+
+    <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.8px; margin-bottom: 12px;">Data Pipeline Architecture</h4>
+    <div class="pipeline-flow">
+      ${pipelineHtml}
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; margin-bottom: 24px;">
+      <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px;">
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--accent-cyan);">⚡</span> Features & Methods
+        </h4>
+        <ul style="list-style: none;">
+          ${featuresHtml}
+        </ul>
+      </div>
+
+      <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px;">
+        <h4 style="font-size: 0.95rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--accent-emerald);">📈</span> Business Insights & Results
+        </h4>
+        <ul style="list-style: none;">
+          ${findingsHtml}
+        </ul>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid var(--border-subtle); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        ${techTagsHtml}
+      </div>
+      ${project.githubUrl ? `
+        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size: 0.85rem; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>View on GitHub ↗</span>
+        </a>
+      ` : ''}
+    </div>
+  `;
+
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeProjectModal() {
+  const modal = document.getElementById('project-modal');
+  if (!modal) return;
+  modal.classList.remove('active');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// Close on backdrop click & escape key
+document.addEventListener('click', (e) => {
+  const modal = document.getElementById('project-modal');
+  if (e.target === modal) {
+    closeProjectModal();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeProjectModal();
+  }
+});
+
+/* 6. Copy to Clipboard with Toast Notification */
+function copyToClipboard(text, label) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(`Copied ${label} to clipboard!`);
+  }).catch(() => {
+    // Fallback prompt
+    showToast(`Copied to clipboard!`);
+  });
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-message');
+  if (!toast) return;
+
+  toastMsg.textContent = message;
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2800);
+}
+
+/* 7. Contact Form Handler */
+function handleContactSubmit(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if (!name || !email || !message) {
+    showToast('Please fill out all required fields.');
+    return;
+  }
+
+  // Generate mailto link
+  const mailtoUrl = `mailto:ahmed.abd5lhafez3@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Inquiry from ' + name)}&body=${encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message)}`;
+
+  showToast('Opening email client...');
+  setTimeout(() => {
+    window.location.href = mailtoUrl;
+  }, 600);
+}
+
+/* 8. Theme Switcher (Dark vs Night) */
+function initTheme() {
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+  applyTheme(savedTheme, false);
+}
+
+function setTheme(theme) {
+  applyTheme(theme, true);
+  localStorage.setItem('portfolio-theme', theme);
+  showToast(`Switched to ${theme === 'night' ? 'Night (Obsidian)' : 'Dark (Slate)'} Mode`);
+}
+
+function applyTheme(theme, animate = false) {
+  const btnDark = document.getElementById('btn-theme-dark');
+  const btnNight = document.getElementById('btn-theme-night');
+
+  if (theme === 'night') {
+    document.documentElement.setAttribute('data-theme', 'night');
+    if (btnNight) btnNight.classList.add('active');
+    if (btnDark) btnDark.classList.remove('active');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    if (btnDark) btnDark.classList.add('active');
+    if (btnNight) btnNight.classList.remove('active');
+  }
+}
+
+/* 9. Dynamic Hero Role Rotator */
+function initHeroRoleRotator() {
+  const tagEl = document.getElementById('hero-rotating-tag');
+  if (!tagEl) return;
+
+  const roles = [
+    "Python · SQL · Excel",
+    "Data Visualization",
+    "Data Cleaning",
+    "Data Pipelines & SQL ETL",
+    "Exploratory Data Analysis",
+    "Interactive Dashboards"
+  ];
+
+  let currentIndex = 0;
+
+  setInterval(() => {
+    // Fade out and slide up
+    tagEl.classList.add('tag-fade-out');
+
+    setTimeout(() => {
+      currentIndex = (currentIndex + 1) % roles.length;
+      tagEl.textContent = roles[currentIndex];
+      tagEl.classList.remove('tag-fade-out');
+      tagEl.classList.add('tag-fade-in');
+
+      setTimeout(() => {
+        tagEl.classList.remove('tag-fade-in');
+      }, 400);
+    }, 280);
+  }, 2400);
+}
+
