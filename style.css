@@ -1047,7 +1047,7 @@ button {
 }
 
 .filter-btn:hover {
-  color: var(--text-primary);
+
   border-color: rgba(6, 182, 212, 0.4);
 }
 
