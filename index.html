@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ahmed Nasser Abdelhafez | Data Analyst Portfolio</title>
   <meta name="description"
-    content="Portfolio of Ahmed Nasser Abdelhafez — Data Analyst specializing in Python analytics pipelines, SQL Server integration, exploratory data analysis, and interactive Excel dashboards.">
+    content="Ahmed Nasser Abdelhafez — Data Analyst portfolio featuring Python, SQL, Excel, exploratory data analysis, customer segmentation, and interactive dashboards.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
   <meta name="keywords"
     content="Ahmed Nasser Abdelhafez, Data Analyst, Python, SQL Server, Excel Dashboards, EDA, Data Cleaning, RFM Segmentation, Banha University, DEPI">
   <meta name="author" content="Ahmed Nasser Abdelhafez">
@@ -16,6 +18,8 @@
   <meta property="og:description"
     content="Transforming raw, messy data into structured, decision-ready insights using Python, SQL, and Excel.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Nasser Abdelhafez | Data Analyst Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,10 +44,10 @@
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#hero" class="nav-logo" aria-label="Ahmed Nasser Abdelhafez - Home">
-        <div class="nav-logo-badge">AN</div>
-        <div>
-          <span>Ahmed Nasser Abdelhafez</span>
-          <span
+        <div class="nav-logo-badge" id="nav-logo-badge">AN</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name" id="nav-logo-name">Ahmed Nasser Abdelhafez</span>
+          <span class="nav-logo-role" id="nav-logo-role"
             style="display:block; font-size: 0.72rem; color: var(--accent-cyan); font-family: var(--font-mono); font-weight: 500;">DATA
             ANALYST</span>
         </div>
@@ -62,17 +66,12 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Theme Switcher: Dark vs Night -->
-        <div class="theme-switch-wrapper" role="group" aria-label="Theme selector">
-          <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')" title="Dark Mode">
-            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
-            <span>Dark</span>
-          </button>
-          <button class="theme-btn" id="btn-theme-night" onclick="setTheme('night')" title="Night Mode (Obsidian)">
-            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454zM18 1a1 1 0 0 1 1 1v1h1a1 1 0 1 1 0 2h-1v1a1 1 0 1 1-2 0V5h-1a1 1 0 1 1 0-2h1V2a1 1 0 0 1 1-1zm4 6a1 1 0 0 1 1 1v.5h.5a1 1 0 1 1 0 2H23v.5a1 1 0 1 1-2 0V10h-.5a1 1 0 1 1 0-2h.5v-.5a1 1 0 0 1 1-1z"/></svg>
-            <span>Night</span>
-          </button>
-        </div>
+        <!-- Theme Toggle: Light / Dark -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Switch to dark mode" aria-label="Switch to dark mode">
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
 
         <a href="#contact" class="btn btn-primary" id="nav-hire-btn">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -98,7 +97,7 @@
           <div class="hero-content">
             <div class="status-pill">
               <span class="status-indicator"></span>
-              <span>Available for Data Analyst Roles & Freelance</span>
+              <span>Open to Data Analyst Roles, Internships & Freelance Projects</span>
             </div>
 
             <h1 class="hero-title">
@@ -111,137 +110,76 @@
             </div>
 
             <p class="hero-intro">
-              I turn raw, messy data into structured, decision-ready insights — combining <strong>Python</strong>,
-              <strong>SQL</strong>, and <strong>Excel</strong> to build robust analytics pipelines and interactive
-              dashboards that hold up to business scrutiny.
+              I turn <strong>raw data into clear insights</strong>, meaningful visualizations, and analysis that helps
+              businesses make better decisions.
+            </p>
+
+            <p class="hero-supporting-text">
+              I work with Python, SQL, and Excel across data cleaning, exploratory analysis, customer segmentation,
+              KPI reporting, and interactive dashboards.
             </p>
 
             <div class="hero-cta-group">
               <a href="#projects" class="btn btn-primary">
-                <span>View Featured Projects</span>
+                <span>View My Projects</span>
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </a>
-              <a href="#contact" class="btn btn-secondary">
-                <span>Let's Talk Data</span>
+              <a href="Ahmed-Nasser-Abdelhafez-Data-Analyst-CV(1).pdf" class="btn btn-secondary" download>
+                <span>Download Resume</span>
               </a>
             </div>
 
             <div class="hero-social-links">
-              <a href="https://linkedin.com/in/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
-                class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
+              <a href="https://linkedin.com/in/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               </a>
-              <a href="https://github.com/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
-                class="social-icon-btn" title="GitHub Profile" aria-label="GitHub">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
-                </svg>
+              <a href="https://github.com/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub Profile" aria-label="GitHub">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
               </a>
-              <a href="mailto:ahmed.abd5lhafez3@gmail.com" class="social-icon-btn"
-                title="Send Email: ahmed.abd5lhafez3@gmail.com" aria-label="Email">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </a>
-              <a href="https://wa.me/201015365084" target="_blank" rel="noopener noreferrer" class="social-icon-btn"
-                title="Chat on WhatsApp: +201015365084" aria-label="WhatsApp">
-                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.22-.19-.47-.31z" />
-                </svg>
+              <a href="mailto:ahmed.abd5lhafez3@gmail.com" class="social-icon-btn" title="Send Email" aria-label="Email">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               </a>
             </div>
           </div>
 
-          <!-- Hero Telemetry Box -->
           <div class="hero-telemetry-wrapper">
             <div class="hero-telemetry-card">
               <div class="telemetry-header">
-                <div class="telemetry-dots">
-                  <span class="telemetry-dot dot-red"></span>
-                  <span class="telemetry-dot dot-yellow"></span>
-                  <span class="telemetry-dot dot-green"></span>
-                </div>
-                <div class="telemetry-title">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                  </svg>
-                  <span>analytics_pipeline.py — Active</span>
-                </div>
+                <div class="telemetry-dots"><span class="telemetry-dot dot-red"></span><span class="telemetry-dot dot-yellow"></span><span class="telemetry-dot dot-green"></span></div>
+                <div class="telemetry-title"><span>data_analytics.profile</span></div>
               </div>
 
-              <div class="telemetry-stats-grid">
-                <div class="telemetry-stat-box">
-                  <div class="telemetry-stat-label">Records Analyzed</div>
-                  <div class="telemetry-stat-value">550K+</div>
-                  <div class="telemetry-stat-sub">Across 4+ Real Datasets</div>
-                </div>
-                <div class="telemetry-stat-box">
-                  <div class="telemetry-stat-label">Memory Optimized</div>
-                  <div class="telemetry-stat-value">-45.2%</div>
-                  <div class="telemetry-stat-sub">8.51MB → 4.66MB (Pandas)</div>
-                </div>
-              </div>
+              <div class="analytics-profile">
+                <div class="profile-kicker">CORE TOOLKIT</div>
+                <div class="skill-meter"><div><span>Python</span><strong>Advanced</strong></div><div class="meter-track"><span style="width:90%"></span></div></div>
+                <div class="skill-meter"><div><span>SQL</span><strong>Strong</strong></div><div class="meter-track"><span style="width:82%"></span></div></div>
+                <div class="skill-meter"><div><span>Excel</span><strong>Strong</strong></div><div class="meter-track"><span style="width:88%"></span></div></div>
 
-              <!-- Code Preview Component -->
-              <div class="code-preview-box">
-                <div><span class="code-keyword">class</span> <span class="code-func">RetailAnalyzer</span>:</div>
-                <div>&nbsp;&nbsp;<span class="code-keyword">def</span> <span
-                    class="code-func">build_rfm_segments</span>(<span class="code-param">self</span>, df):</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment"># Compute Recency, Frequency, Monetary</span>
+                <div class="profile-divider"></div>
+                <div class="profile-stats">
+                  <div><strong>4+</strong><span>Analytics Projects</span></div>
+                  <div><strong>550K+</strong><span>Rows Analyzed</span></div>
+                  <div><strong>RFM</strong><span>Customer Segmentation</span></div>
                 </div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;rfm = df.groupby(<span class="code-str">'CustomerID'</span>).agg(...)</div>
-                <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span
-                    class="code-func">export_to_sql</span>(rfm, <span class="code-str">'SQL_SERVER_DB'</span>)</div>
+
+                <div class="code-preview-box">
+                  <div><span class="code-keyword">insight</span> = <span class="code-func">analyze</span>(data)</div>
+                  <div><span class="code-keyword">result</span> = <span class="code-str">"clear business insight"</span></div>
+                  <div><span class="code-comment"># clean → analyze → visualize → decide</span></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Metrics Banner -->
         <div class="hero-stats-banner">
           <div class="stats-banner-grid">
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number" data-target="541909">541,909</span>
-              </div>
-              <div class="stat-label">Max Dataset Rows</div>
-              <div class="stat-desc">Processed via 12-stage automated pipeline</div>
-            </div>
-
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number">-45</span><span
-                  style="font-size: 1.8rem; font-weight:800; color:var(--accent-cyan)">%</span>
-              </div>
-              <div class="stat-label">Memory Footprint Cut</div>
-              <div class="stat-desc">Dtype downcasting & schema optimization</div>
-            </div>
-
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number">-0.86</span>
-              </div>
-              <div class="stat-label">Key Negative Correlation</div>
-              <div class="stat-desc">Discovered discount impact on profit margin</div>
-            </div>
-
-            <div class="stat-item">
-              <div class="stat-number-wrapper">
-                <span class="stat-number" data-target="100">100</span><span
-                  style="font-size: 1.8rem; font-weight:800; color:var(--accent-cyan)">%</span>
-              </div>
-              <div class="stat-label">End-to-End Delivery</div>
-              <div class="stat-desc">From SQL ingestion to interactive reporting</div>
-            </div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">541K+</span></div><div class="stat-label">Largest Dataset</div><div class="stat-desc">Online Retail transactions analyzed</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">45%</span></div><div class="stat-label">Memory Reduction</div><div class="stat-desc">Pandas optimization in Superstore analysis</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">RFM</span></div><div class="stat-label">Customer Segmentation</div><div class="stat-desc">Recency, Frequency & Monetary analysis</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">3</span></div><div class="stat-label">Core Tools</div><div class="stat-desc">Python · SQL · Excel</div></div>
           </div>
         </div>
       </div>
@@ -251,96 +189,45 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-header">
-          <div class="section-badge">Background & Philosophy</div>
+          <div class="section-badge">Who I Am</div>
           <h2 class="section-title">About Me</h2>
-          <p class="section-subtitle">A blend of computer science foundations, hands-on data analytics pipelines, and
-            practical marketing business communication.</p>
+          <p class="section-subtitle">Computer Science foundations combined with practical data analysis and business communication.</p>
         </div>
 
         <div class="about-grid">
-          <!-- Left Column: Story & Objective -->
           <div class="about-card">
             <p class="about-intro-text">
-              I'm a <strong>Computer Science & AI student at Banha University</strong> with a dedicated passion for data
-              analysis. I transform complex, unstructured datasets into reliable business intelligence using an
-              engineering mindset.
+              I'm a <strong>Computer Science & AI student at Benha University</strong> focused on Data Analytics. I enjoy turning raw, messy datasets into structured analysis that people can actually use to understand a business problem.
             </p>
 
             <div class="about-highlight-box">
               <p>
-                Currently training through Egypt's <strong>Digital Egypt Pioneers Initiative (DEPI)</strong> with
-                <strong>CLS</strong>, building hands-on experience across the entire lifecycle — from data cleaning,
-                IQR/Z-score outlier detection, and exploratory analysis to feature engineering, automated KPI reporting,
-                and two-way SQL Server pipelines.
+                Through the <strong>Digital Egypt Pioneers Initiative (DEPI)</strong> and my personal projects, I've built hands-on experience in data cleaning, exploratory data analysis, feature engineering, customer segmentation, SQL workflows, and Excel dashboard development.
               </p>
             </div>
 
-            <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.7; margin-bottom: 20px;">
-              Alongside my technical analytics training, I work as a remote <strong>Marketing Specialist at Lingua
-                Stochos</strong>, handling client communication and sales. This role provides me with a firsthand
-              understanding of how data insights actually translate into strategic commercial decisions, customer
-              retention, and revenue impact.
+            <p class="about-body-text">
+              My experience in marketing at <strong>Lingua Stochos</strong> adds a business perspective to my technical work. It helps me think about customer behavior, communication, conversion, and the practical questions behind the numbers.
             </p>
 
-            <!-- Career Objective Box -->
             <div class="career-objective-card">
-              <div class="objective-header">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                <span>Career Objective</span>
-              </div>
-              <p class="objective-text">
-                "To grow into a data analyst role where I can apply Python, SQL, and Excel to solve real business
-                problems — building clean pipelines and clear reporting that help teams make faster, better-informed
-                decisions."
-              </p>
+              <div class="objective-header"><span>Career Focus</span></div>
+              <p class="objective-text">I'm currently seeking Junior Data Analyst opportunities, internships, and freelance projects where I can use Python, SQL, and Excel to solve real data problems and communicate actionable insights.</p>
             </div>
           </div>
 
-          <!-- Right Column: Education & Credentials -->
           <div class="credentials-stack">
-            <!-- Banha University -->
             <div class="credential-card">
-              <div class="cred-icon-header">
-                <div class="cred-icon blue">
-                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="cred-title">B.Sc. in Computer Science & AI</h3>
-                  <div class="cred-institution">Banha University · Current Undergraduate</div>
-                </div>
-              </div>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Focusing on algorithms, object-oriented design, database architecture, machine learning concepts, and
-                applied data analytics.
-              </p>
+              <div class="cred-icon-header"><div class="cred-icon blue">🎓</div><div><h3 class="cred-title">B.Sc. Computer Science & AI</h3><div class="cred-institution">Benha University · 2025–2029</div></div></div>
+              <p class="credential-copy">Building strong foundations in programming, algorithms, databases, object-oriented programming, and computer science concepts.</p>
             </div>
-
-            <!-- Business Edge Card -->
             <div class="credential-card">
-              <div class="cred-icon-header">
-                <div class="cred-icon emerald">
-                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="cred-title">Commercial & Business Perspective</h3>
-                  <div class="cred-institution">Lingua Stochos · Remote Marketing Specialist</div>
-                </div>
-              </div>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Active involvement in sales conversion, customer interaction, and funnel analytics ensures every
-                dashboard and KPI metric I build answers actual executive questions.
-              </p>
+              <div class="cred-icon-header"><div class="cred-icon emerald">📊</div><div><h3 class="cred-title">Data Analysis Training</h3><div class="cred-institution">DEPI · Data Analysis Track · Ongoing</div></div></div>
+              <p class="credential-copy">Hands-on practice with Python, SQL, Excel reporting, data preparation, analysis, and business-oriented analytics projects.</p>
+            </div>
+            <div class="credential-card">
+              <div class="cred-icon-header"><div class="cred-icon purple">💼</div><div><h3 class="cred-title">Business Perspective</h3><div class="cred-institution">Marketing Specialist · Lingua Stochos</div></div></div>
+              <p class="credential-copy">Real-world exposure to customer communication and sales gives my analytics work a stronger business context.</p>
             </div>
           </div>
         </div>
@@ -351,164 +238,38 @@
     <section class="section" id="skills">
       <div class="container">
         <div class="section-header">
-          <div class="section-badge">Core Capabilities</div>
-          <h2 class="section-title">Technical Skills Matrix</h2>
-          <p class="section-subtitle">A comprehensive toolkit spanning object-oriented data engineering, statistical
-            EDA, database warehousing, and business reporting.</p>
+          <div class="section-badge">What I Work With</div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">A practical toolkit for cleaning, analyzing, querying, and communicating data.</p>
         </div>
 
         <div class="skills-grid">
-          <!-- 1. Programming & Analysis -->
           <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Programming & Analysis</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Core development stack for
-              robust, modular, and production-ready data pipelines.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip primary">Python</span>
-              <span class="skill-chip primary">pandas</span>
-              <span class="skill-chip primary">numpy</span>
-              <span class="skill-chip">matplotlib</span>
-              <span class="skill-chip">seaborn</span>
-              <span class="skill-chip">OOP Architecture</span>
-              <span class="skill-chip">Exception Handling</span>
-              <span class="skill-chip">Logging Systems</span>
-              <span class="skill-chip primary">SQL</span>
-              <span class="skill-chip">SQL Server</span>
-              <span class="skill-chip">SQLAlchemy</span>
-              <span class="skill-chip">pyodbc</span>
-            </div>
+            <div class="skill-card-top"><div class="skill-icon-wrap">⌘</div><h3 class="skill-category-title">Python & Analytics</h3></div>
+            <p class="skill-card-description">My main environment for data cleaning, EDA, feature engineering, and analysis.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">Python</span><span class="skill-chip primary">pandas</span><span class="skill-chip primary">NumPy</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span><span class="skill-chip">Jupyter Notebook</span><span class="skill-chip">OOP</span></div>
           </div>
 
-          <!-- 2. Data Analysis & Cleaning -->
           <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap"
-                style="color: var(--accent-emerald); background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Data Analysis & Cleaning</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Systematic methods to
-              eliminate noise, handle missing values, and extract predictive signals.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip primary">Data Preprocessing</span>
-              <span class="skill-chip primary">Exploratory Data Analysis</span>
-              <span class="skill-chip">Feature Engineering</span>
-              <span class="skill-chip">IQR Outlier Detection</span>
-              <span class="skill-chip">Z-score Filtering</span>
-              <span class="skill-chip">Missing Value Imputation</span>
-              <span class="skill-chip primary">RFM Customer Segmentation</span>
-              <span class="skill-chip">Correlation Analysis</span>
-            </div>
+            <div class="skill-card-top"><div class="skill-icon-wrap" style="color:var(--accent-emerald);background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);">⌁</div><h3 class="skill-category-title">Data Analysis</h3></div>
+            <p class="skill-card-description">Methods I use to make datasets reliable and uncover meaningful patterns.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">Data Cleaning</span><span class="skill-chip primary">EDA</span><span class="skill-chip">Feature Engineering</span><span class="skill-chip">Missing Values</span><span class="skill-chip">IQR Outliers</span><span class="skill-chip">Correlation Analysis</span><span class="skill-chip primary">RFM Segmentation</span></div>
           </div>
 
-          <!-- 3. Visualization & Reporting -->
           <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap"
-                style="color: var(--accent-purple); background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.3);">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Visualization & Reporting</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Translating complex numbers
-              into clear, compelling executive-ready visual stories.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip primary">Data Visualization</span>
-              <span class="skill-chip primary">Automated KPI Reporting</span>
-              <span class="skill-chip">Heatmaps & Correlation Plots</span>
-              <span class="skill-chip">Segment Breakdown Charts</span>
-              <span class="skill-chip">Automated PNG/PDF Exports</span>
-              <span class="skill-chip">Executive Summary Decks</span>
-            </div>
+            <div class="skill-card-top"><div class="skill-icon-wrap" style="color:var(--accent-purple);background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);">◫</div><h3 class="skill-category-title">SQL & Databases</h3></div>
+            <p class="skill-card-description">Using SQL to query, validate, aggregate, and prepare data for reporting.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">SQL</span><span class="skill-chip">SQL Server</span><span class="skill-chip">SQLite</span><span class="skill-chip">JOINs</span><span class="skill-chip">GROUP BY</span><span class="skill-chip">CTEs</span><span class="skill-chip">Aggregations</span><span class="skill-chip">pyodbc</span></div>
           </div>
 
-          <!-- 4. Excel Mastery -->
           <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap"
-                style="color: #10b981; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Excel Mastery</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Advanced formulas, dynamic
-              modeling, and interactive dashboards for rapid business insight.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip excel">PivotTables & PivotCharts</span>
-              <span class="skill-chip excel">Interactive Slicers</span>
-              <span class="skill-chip excel">Dashboard Design</span>
-              <span class="skill-chip excel">XLOOKUP / VLOOKUP</span>
-              <span class="skill-chip">Nested IF Logic</span>
-              <span class="skill-chip">INDEX & MATCH</span>
-              <span class="skill-chip">Conditional Formatting</span>
-            </div>
-          </div>
-
-          <!-- 5. Tools & Platforms -->
-          <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap"
-                style="color: #38bdf8; background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3);">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Tools & Platforms</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Development environments,
-              version control, and database management systems.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip primary">Jupyter Notebook</span>
-              <span class="skill-chip">VS Code</span>
-              <span class="skill-chip">Git & GitHub</span>
-              <span class="skill-chip primary">Microsoft SQL Server</span>
-              <span class="skill-chip">SSMS</span>
-              <span class="skill-chip">Google Cloud Console</span>
-            </div>
-          </div>
-
-          <!-- 6. Soft Skills & Business -->
-          <div class="skill-category-card">
-            <div class="skill-card-top">
-              <div class="skill-icon-wrap"
-                style="color: #fbbf24; background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.3);">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 class="skill-category-title">Soft Skills & Business</h3>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">Cross-functional communication
-              and practical translation of numbers to strategy.</p>
-            <div class="skill-tags-group">
-              <span class="skill-chip">Analytical Problem Solving</span>
-              <span class="skill-chip">Client Communication</span>
-              <span class="skill-chip">Cross-Functional Collaboration</span>
-              <span class="skill-chip">Sales Funnel Thinking</span>
-              <span class="skill-chip">Technical Documentation</span>
-              <span class="skill-chip">Stakeholder Alignment</span>
-            </div>
+            <div class="skill-card-top"><div class="skill-icon-wrap" style="color:var(--accent-amber);background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);">▦</div><h3 class="skill-category-title">Excel & Reporting</h3></div>
+            <p class="skill-card-description">Building interactive reports and dashboards that make business metrics easy to explore.</p>
+            <div class="skill-tags-group"><span class="skill-chip excel">Excel</span><span class="skill-chip excel">PivotTables</span><span class="skill-chip excel">PivotCharts</span><span class="skill-chip excel">Slicers</span><span class="skill-chip excel">XLOOKUP</span><span class="skill-chip excel">VLOOKUP</span><span class="skill-chip excel">INDEX-MATCH</span><span class="skill-chip excel">SUMIFS</span><span class="skill-chip excel">Conditional Formatting</span></div>
           </div>
         </div>
+
+        <div class="skills-note"><strong>Current focus:</strong> Python · SQL · Excel &nbsp;|&nbsp; <span>Next skill: Power BI</span></div>
       </div>
     </section>
 
@@ -516,275 +277,59 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-header">
-          <div class="section-badge">Proven Results</div>
+          <div class="section-badge">Selected Work</div>
           <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Real-world data pipelines, statistical explorations, and interactive dashboards
-            engineered for clarity and scalability.</p>
+          <p class="section-subtitle">Hands-on projects showing how I clean data, answer business questions, and communicate insights.</p>
         </div>
 
-        <!-- Filter Buttons -->
         <div class="project-filters">
-          <button class="filter-btn active" data-filter="all">All Projects</button>
-          <button class="filter-btn" data-filter="python">Python OOP Pipelines</button>
-          <button class="filter-btn" data-filter="sql">SQL Integration</button>
-          <button class="filter-btn" data-filter="excel">Excel Dashboards</button>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="python">Python</button>
+          <button class="filter-btn" data-filter="sql">SQL</button>
+          <button class="filter-btn" data-filter="excel">Excel</button>
           <button class="filter-btn" data-filter="eda">EDA & Cleaning</button>
         </div>
 
-        <!-- Projects Grid -->
         <div class="projects-grid" id="projects-container">
-
-          <!-- PROJECT 1: Superstore EDA -->
           <article class="project-card" data-category="python eda" data-project-id="superstore">
-            <div class="project-card-header">
-              <span class="project-context-badge">Production OOP Analytics Pipeline</span>
-              <span class="mono" style="font-size:0.8rem; color:var(--accent-cyan);">9,994 Rows</span>
-            </div>
-
-            <h3 class="project-title">Superstore EDA & Automated Reporting</h3>
-            <p class="project-desc">
-              Advanced analysis of the Sample Superstore 2019 dataset, built around a reusable, modular
-              <code>SuperstoreAnalyzer</code> OOP class covering loading, schema optimization, feature engineering, and
-              automated KPI export.
-            </p>
-
-            <div class="project-metrics-grid">
-              <div class="project-metric-box">
-                <span class="project-metric-num">-45.2%</span>
-                <span class="project-metric-label">Memory Cut (8.51MB → 4.66MB)</span>
-              </div>
-              <div class="project-metric-box">
-                <span class="project-metric-num">-0.86</span>
-                <span class="project-metric-label">Discount vs Profit Correlation</span>
-              </div>
-            </div>
-
-            <ul class="project-highlights-list">
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Engineered Profit Margin, Shipping Duration, and Sales Performance Category features.</span>
-              </li>
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>9 statistical visualizations plus customer behavior analysis by market segment.</span>
-              </li>
-            </ul>
-
-            <div class="project-footer">
-              <div class="project-tech-chips">
-                <span class="tech-tag">Python OOP</span>
-                <span class="tech-tag">pandas</span>
-                <span class="tech-tag">seaborn</span>
-                <span class="tech-tag">matplotlib</span>
-              </div>
-              <div class="project-card-actions">
-                <a href="https://github.com/ahmed-abdelhafez3/superstore-eda-project" target="_blank" rel="noopener noreferrer" class="btn-github-link" title="View Source on GitHub">
-                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                  <span>GitHub ↗</span>
-                </a>
-                <button class="btn-details" onclick="openProjectModal('superstore')">
-                  <span>View Details</span>
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <div class="project-card-header"><span class="project-context-badge">Python · EDA</span><span class="mono project-size">9,994 Rows</span></div>
+            <h3 class="project-title">Superstore Sales Analysis</h3>
+            <p class="project-desc">Explored retail sales and profitability to understand how discounts, segments, and shipping behavior relate to business performance.</p>
+            <div class="project-business-question"><strong>Business question</strong><span>Where is profitability being lost, and what patterns explain it?</span></div>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">-0.86</span><span class="project-metric-label">Discount vs Profit Correlation</span></div><div class="project-metric-box"><span class="project-metric-num">-45.2%</span><span class="project-metric-label">Pandas Memory Reduction</span></div></div>
+            <ul class="project-highlights-list"><li class="project-highlight-item"><span>✓</span><span>Engineered Profit Margin, Shipping Duration, and Sales Performance features.</span></li><li class="project-highlight-item"><span>✓</span><span>Built 9+ visualizations to compare segments, products, and profitability.</span></li></ul>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Python</span><span class="tech-tag">pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Seaborn</span></div><div class="project-card-actions"><a href="https://github.com/ahmed-abdelhafez3/superstore-eda-project" target="_blank" rel="noopener noreferrer" class="btn-github-link">GitHub ↗</a><button class="btn-details" onclick="openProjectModal('superstore')">View Details →</button></div></div>
           </article>
 
-          <!-- PROJECT 2: RetailAnalyzer Pipeline -->
           <article class="project-card" data-category="python sql eda" data-project-id="retail">
-            <div class="project-card-header">
-              <span class="project-context-badge">End-to-End Pipeline</span>
-              <span class="mono" style="font-size:0.8rem; color:var(--accent-emerald);">541,909 Rows</span>
-            </div>
-
-            <h3 class="project-title">RetailAnalyzer — Online Retail Analytics</h3>
-            <p class="project-desc">
-              A 12-stage production-grade analytics pipeline on the UCI Online Retail dataset (Dec 2010 – Dec 2011),
-              refactored into a single <code>RetailAnalyzer</code> class with robust logging, error handling, and
-              database export.
-            </p>
-
-            <div class="project-metrics-grid">
-              <div class="project-metric-box">
-                <span class="project-metric-num">12 Stages</span>
-                <span class="project-metric-label">Automated Processing Flow</span>
-              </div>
-              <div class="project-metric-box">
-                <span class="project-metric-num">RFM</span>
-                <span class="project-metric-label">Customer Segmentation Model</span>
-              </div>
-            </div>
-
-            <ul class="project-highlights-list">
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Full lifecycle: ingestion, schema validation, cleansing, EDA, and feature generation.</span>
-              </li>
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Direct SQL database integration for long-term customer cohort storage and retrieval.</span>
-              </li>
-            </ul>
-
-            <div class="project-footer">
-              <div class="project-tech-chips">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">SQLAlchemy</span>
-                <span class="tech-tag">RFM Model</span>
-                <span class="tech-tag">Logging</span>
-              </div>
-              <button class="btn-details" onclick="openProjectModal('retail')">
-                <span>View Details</span>
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
+            <div class="project-card-header"><span class="project-context-badge">Python · SQL · RFM</span><span class="mono project-size">541,909 Rows</span></div>
+            <h3 class="project-title">Online Retail Analytics</h3>
+            <p class="project-desc">Analyzed one year of online retail transactions to understand customer value, purchasing behavior, cancellations, and retention patterns.</p>
+            <div class="project-business-question"><strong>Business question</strong><span>Which customers are most valuable, and who needs attention?</span></div>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">RFM</span><span class="project-metric-label">Customer Segmentation</span></div><div class="project-metric-box"><span class="project-metric-num">48%+</span><span class="project-metric-label">Revenue from Champion Segment</span></div></div>
+            <ul class="project-highlights-list"><li class="project-highlight-item"><span>✓</span><span>Cleaned and validated 541K+ transaction records before analysis.</span></li><li class="project-highlight-item"><span>✓</span><span>Used SQL reporting and RFM scores to turn transactions into customer segments.</span></li></ul>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">pandas</span><span class="tech-tag">RFM</span></div><div class="project-card-actions"><button class="btn-details" onclick="openProjectModal('retail')">View Details →</button></div></div>
           </article>
 
-          <!-- PROJECT 3: Bike Sales Dashboard -->
           <article class="project-card" data-category="excel" data-project-id="bikesales">
-            <div class="project-card-header">
-              <span class="project-context-badge">Excel Analytics</span>
-              <span class="mono" style="font-size:0.8rem; color:#10b981;">Dynamic Model</span>
-            </div>
-
+            <div class="project-card-header"><span class="project-context-badge">Excel · Dashboard</span><span class="mono project-size">Interactive Model</span></div>
             <h3 class="project-title">Bike Sales Interactive Dashboard</h3>
-            <p class="project-desc">
-              An interactive Microsoft Excel executive dashboard analyzing multi-variable customer purchase behavior
-              across gender, age brackets, education tiers, geographic regions, and commute distances.
-            </p>
-
-            <div class="project-metrics-grid">
-              <div class="project-metric-box">
-                <span class="project-metric-num">3 Slicers</span>
-                <span class="project-metric-label">Gender, Region & Education</span>
-              </div>
-              <div class="project-metric-box">
-                <span class="project-metric-num">Demographics</span>
-                <span class="project-metric-label">Multi-Cohort Cross Analysis</span>
-              </div>
-            </div>
-
-            <ul class="project-highlights-list">
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Found younger demographics exhibit meaningfully higher bike purchase likelihood.</span>
-              </li>
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Identified income as the primary conversion driver for male customer segments.</span>
-              </li>
-            </ul>
-
-            <div class="project-footer">
-              <div class="project-tech-chips">
-                <span class="tech-tag">Excel PivotTables</span>
-                <span class="tech-tag">Interactive Slicers</span>
-                <span class="tech-tag">XLOOKUP</span>
-                <span class="tech-tag">Dashboard UX</span>
-              </div>
-              <button class="btn-details" onclick="openProjectModal('bikesales')">
-                <span>View Details</span>
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
+            <p class="project-desc">Built an Excel dashboard to explore how age, income, gender, region, education, and commute distance relate to bike purchase behavior.</p>
+            <div class="project-business-question"><strong>Business question</strong><span>Which customer characteristics are associated with higher purchase rates?</span></div>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">3</span><span class="project-metric-label">Interactive Slicers</span></div><div class="project-metric-box"><span class="project-metric-num">18%</span><span class="project-metric-label">Higher Avg Income Among Male Buyers</span></div></div>
+            <ul class="project-highlights-list"><li class="project-highlight-item"><span>✓</span><span>Created age groups and commute-distance buckets for cohort analysis.</span></li><li class="project-highlight-item"><span>✓</span><span>Used PivotTables, PivotCharts, lookups, and slicers for interactive reporting.</span></li></ul>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Excel</span><span class="tech-tag">PivotTables</span><span class="tech-tag">Slicers</span><span class="tech-tag">XLOOKUP</span></div><div class="project-card-actions"><button class="btn-details" onclick="openProjectModal('bikesales')">View Details →</button></div></div>
           </article>
 
-          <!-- PROJECT 4: Space Tourism Bookings -->
           <article class="project-card" data-category="python sql eda" data-project-id="spacetourism">
-            <div class="project-card-header">
-              <span class="project-context-badge">SQL Server + Python Pipeline</span>
-              <span class="mono" style="font-size:0.8rem; color:var(--accent-cyan);">10,180 → 10,000 Clean Rows</span>
-            </div>
-
-            <h3 class="project-title">Space Tourism Bookings Pipeline</h3>
-            <p class="project-desc">
-              An end-to-end data pipeline reading dirty booking records from SQL Server, performing statistical data
-              cleaning and IQR outlier capping in Python, and exporting sanitized data back into a production database
-              table.
-            </p>
-
-            <div class="project-metrics-grid">
-              <div class="project-metric-box">
-                <span class="project-metric-num">0.12 → 0.84</span>
-                <span class="project-metric-label">Price Fields Correlation Jump</span>
-              </div>
-              <div class="project-metric-box">
-                <span class="project-metric-num">IQR Method</span>
-                <span class="project-metric-label">Statistical Outlier Capping</span>
-              </div>
-            </div>
-
-            <ul class="project-highlights-list">
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Automated text standardization, datetime formatting, and missing value imputation.</span>
-              </li>
-              <li class="project-highlight-item">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clip-rule="evenodd" />
-                </svg>
-                <span>Generated before/after comparison charts verifying distribution validity and reliability.</span>
-              </li>
-            </ul>
-
-            <div class="project-footer">
-              <div class="project-tech-chips">
-                <span class="tech-tag">SQL Server</span>
-                <span class="tech-tag">Python pyodbc</span>
-                <span class="tech-tag">IQR Capping</span>
-                <span class="tech-tag">ETL Workflow</span>
-              </div>
-              <div class="project-card-actions">
-                <a href="https://github.com/ahmed-abdelhafez3/space_tourism_bookings" target="_blank" rel="noopener noreferrer" class="btn-github-link" title="View Source on GitHub">
-                  <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                  <span>GitHub ↗</span>
-                </a>
-                <button class="btn-details" onclick="openProjectModal('spacetourism')">
-                  <span>View Details</span>
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+            <div class="project-card-header"><span class="project-context-badge">SQL · Python · Cleaning</span><span class="mono project-size">10,180 → 10,000</span></div>
+            <h3 class="project-title">Space Tourism Bookings Analysis</h3>
+            <p class="project-desc">Cleaned and validated booking data using SQL Server and Python, focusing on missing values, duplicates, outliers, dates, and pricing relationships.</p>
+            <div class="project-business-question"><strong>Business question</strong><span>How can inconsistent booking data be cleaned before analysis?</span></div>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">0.12 → 0.84</span><span class="project-metric-label">Price Correlation After Cleaning</span></div><div class="project-metric-box"><span class="project-metric-num">IQR</span><span class="project-metric-label">Outlier Treatment</span></div></div>
+            <ul class="project-highlights-list"><li class="project-highlight-item"><span>✓</span><span>Standardized dates and numeric fields, handled missing values, and removed duplicates.</span></li><li class="project-highlight-item"><span>✓</span><span>Applied IQR-based outlier capping and validated the cleaned relationships.</span></li></ul>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">SQL Server</span><span class="tech-tag">Python</span><span class="tech-tag">pandas</span><span class="tech-tag">pyodbc</span></div><div class="project-card-actions"><a href="https://github.com/ahmed-abdelhafez3/space_tourism_bookings" target="_blank" rel="noopener noreferrer" class="btn-github-link">GitHub ↗</a><button class="btn-details" onclick="openProjectModal('spacetourism')">View Details →</button></div></div>
           </article>
-
         </div>
       </div>
     </section>
@@ -792,93 +337,12 @@
     <!-- SERVICES SECTION -->
     <section class="section" id="services">
       <div class="container">
-        <div class="section-header">
-          <div class="section-badge">How I Add Value</div>
-          <h2 class="section-title">Services & Expertise</h2>
-          <p class="section-subtitle">Delivering high-integrity data solutions tailored to business objectives and
-            actionable intelligence.</p>
-        </div>
-
+        <div class="section-header"><div class="section-badge">For Teams & Clients</div><h2 class="section-title">What I Can Help With</h2><p class="section-subtitle">Practical analytics services focused on turning your data into something clear and useful.</p></div>
         <div class="services-grid">
-          <!-- Service 1 -->
-          <div class="service-card">
-            <div class="service-icon-box">
-              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-              </svg>
-            </div>
-            <h3 class="service-title">Data Cleaning & Preprocessing</h3>
-            <p class="service-desc">
-              Turning messy, inconsistent, and duplicated datasets into reliable, analysis-ready tables — handling
-              missing values, outliers, and formatting issues.
-            </p>
-            <ul class="service-deliverables">
-              <li class="deliverable-item">Null imputation & deduplication</li>
-              <li class="deliverable-item">IQR / Z-score outlier detection</li>
-              <li class="deliverable-item">Data type optimization</li>
-            </ul>
-          </div>
-
-          <!-- Service 2 -->
-          <div class="service-card">
-            <div class="service-icon-box">
-              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
-            <h3 class="service-title">Exploratory Data Analysis</h3>
-            <p class="service-desc">
-              Uncovering hidden patterns, correlations, and anomalies in your data using Python and statistical methods,
-              backed by intuitive visualizations.
-            </p>
-            <ul class="service-deliverables">
-              <li class="deliverable-item">Hypothesis testing & trends</li>
-              <li class="deliverable-item">Feature correlation matrices</li>
-              <li class="deliverable-item">Customer segment behaviors</li>
-            </ul>
-          </div>
-
-          <!-- Service 3 -->
-          <div class="service-card">
-            <div class="service-icon-box">
-              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 class="service-title">Dashboard & Report Design</h3>
-            <p class="service-desc">
-              Building interactive Excel dashboards and automated KPI reports that make complex metrics immediately
-              understandable and easy to act on.
-            </p>
-            <ul class="service-deliverables">
-              <li class="deliverable-item">PivotTables & dynamic slicers</li>
-              <li class="deliverable-item">Executive KPI scorecards</li>
-              <li class="deliverable-item">Automated batch exports</li>
-            </ul>
-          </div>
-
-          <!-- Service 4 -->
-          <div class="service-card">
-            <div class="service-icon-box">
-              <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-              </svg>
-            </div>
-            <h3 class="service-title">SQL Data Pipelines</h3>
-            <p class="service-desc">
-              Designing pipelines that extract, transform, and load data into SQL Server — connecting raw distributed
-              sources into analysis-ready storage.
-            </p>
-            <ul class="service-deliverables">
-              <li class="deliverable-item">Two-way SQL Server ETL</li>
-              <li class="deliverable-item">SQLAlchemy & pyodbc scripting</li>
-              <li class="deliverable-item">Error logging & validation</li>
-            </ul>
-          </div>
+          <div class="service-card"><div class="service-icon-box">🧹</div><h3 class="service-title">Clean & Prepare Data</h3><p class="service-desc">Turn messy spreadsheets or CSV datasets into structured, analysis-ready data.</p><ul class="service-deliverables"><li class="deliverable-item">Missing values & duplicates</li><li class="deliverable-item">Data type & format cleanup</li><li class="deliverable-item">Outlier checks</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">📈</div><h3 class="service-title">Analyze Business Data</h3><p class="service-desc">Explore trends, relationships, customer behavior, and performance using Python and SQL.</p><ul class="service-deliverables"><li class="deliverable-item">EDA & KPI analysis</li><li class="deliverable-item">Correlation & segment analysis</li><li class="deliverable-item">Actionable findings</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">📊</div><h3 class="service-title">Excel Dashboards</h3><p class="service-desc">Build interactive Excel reports that help stakeholders explore KPIs and customer segments.</p><ul class="service-deliverables"><li class="deliverable-item">PivotTables & PivotCharts</li><li class="deliverable-item">Slicers & dynamic reporting</li><li class="deliverable-item">KPI-focused layouts</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">🗃️</div><h3 class="service-title">SQL Analysis & Reporting</h3><p class="service-desc">Query relational data and create reusable analysis queries for business reporting.</p><ul class="service-deliverables"><li class="deliverable-item">Joins & aggregations</li><li class="deliverable-item">CTEs & filtering</li><li class="deliverable-item">SQL Server workflows</li></ul></div>
         </div>
       </div>
     </section>
@@ -886,72 +350,11 @@
     <!-- EXPERIENCE SECTION -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="section-header">
-          <div class="section-badge">Career Milestones</div>
-          <h2 class="section-title">Experience & Training</h2>
-          <p class="section-subtitle">Demonstrated commitment to continuous learning, hands-on data project delivery,
-            and commercial marketing execution.</p>
-        </div>
-
+        <div class="section-header"><div class="section-badge">My Journey</div><h2 class="section-title">Experience & Training</h2><p class="section-subtitle">A combination of structured training, hands-on projects, and real business communication.</p></div>
         <div class="timeline-container">
-          <!-- Item 1: DEPI / CLS -->
-          <div class="timeline-item">
-            <div class="timeline-node"></div>
-            <div class="timeline-content-card">
-              <div class="timeline-meta">
-                <h3 class="timeline-role">Data Analyst Trainee</h3>
-                <span class="timeline-period">Present</span>
-              </div>
-              <div class="timeline-org">CLS · Digital Egypt Pioneers Initiative (DEPI)</div>
-              <ul class="timeline-points">
-                <li class="timeline-point">Building end-to-end expertise across the complete analytics workflow:
-                  cleaning, exploratory analysis, feature engineering, and SQL-backed pipelines.</li>
-                <li class="timeline-point">Delivered graded mini-projects, including a scored Superstore EDA and
-                  automated reporting engine.</li>
-                <li class="timeline-point">Architecting Python analytics with pandas, numpy, matplotlib, and seaborn
-                  inside reusable Object-Oriented structures.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Item 2: SkillEra / Google & ITI -->
-          <div class="timeline-item">
-            <div class="timeline-node purple"></div>
-            <div class="timeline-content-card">
-              <div class="timeline-meta">
-                <h3 class="timeline-role">Advanced Data Analysis Track</h3>
-                <span class="timeline-period">Selected Cohort</span>
-              </div>
-              <div class="timeline-org">SkillEra · Selected via Google & ITI's Build with AI: Masr Edition</div>
-              <ul class="timeline-points">
-                <li class="timeline-point">Selected into the selective SkillEra Advanced Data Analysis track following
-                  standout participation in Google & ITI's Build with AI: Masr Edition.</li>
-                <li class="timeline-point">Engaging in rigorous, extended applied data analysis practice alongside DEPI
-                  program training.</li>
-                <li class="timeline-point">Mastering advanced statistical concepts, model evaluation, and modern
-                  analytics methodologies.</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Item 3: Lingua Stochos -->
-          <div class="timeline-item">
-            <div class="timeline-node emerald"></div>
-            <div class="timeline-content-card">
-              <div class="timeline-meta">
-                <h3 class="timeline-role">Marketing Specialist (Remote)</h3>
-                <span class="timeline-period">Ongoing</span>
-              </div>
-              <div class="timeline-org">Lingua Stochos</div>
-              <ul class="timeline-points">
-                <li class="timeline-point">Manage active client communication and sales funnels for educational course
-                  offerings.</li>
-                <li class="timeline-point">Completed an intensive two-month Marketing and Sales Training program.</li>
-                <li class="timeline-point">Developed firsthand, practical experience connecting data-driven insights to
-                  real commercial decisions and customer retention.</li>
-              </ul>
-            </div>
-          </div>
+          <div class="timeline-item"><div class="timeline-node"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Data Analyst Trainee</h3><span class="timeline-period">Jul 2026 – Present</span></div><div class="timeline-org">Digital Egypt Pioneers Initiative (DEPI) · CLS</div><ul class="timeline-points"><li class="timeline-point">Developing practical skills in data cleaning, EDA, SQL, Excel reporting, and analytics workflows.</li><li class="timeline-point">Applying Python and pandas to hands-on datasets and business-oriented analysis projects.</li><li class="timeline-point">Building a portfolio around real analysis questions, visualization, and reporting.</li></ul></div></div>
+          <div class="timeline-item"><div class="timeline-node purple"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Advanced Data Analysis Track</h3><span class="timeline-period">Selected Cohort</span></div><div class="timeline-org">SkillEra · Google & ITI Build with AI: Masr Edition</div><ul class="timeline-points"><li class="timeline-point">Selected for the Advanced Data Analysis track following participation in Build with AI: Masr Edition.</li><li class="timeline-point">Strengthening applied data analysis and statistical reasoning through structured training.</li></ul></div></div>
+          <div class="timeline-item"><div class="timeline-node emerald"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Marketing Specialist</h3><span class="timeline-period">Apr 2026 – Present</span></div><div class="timeline-org">Lingua Stochos · Remote</div><ul class="timeline-points"><li class="timeline-point">Handle client communication and support sales activities for educational offerings.</li><li class="timeline-point">Contributed to around 200 inquiries and 10 enrollments during the tracked period.</li><li class="timeline-point">Built practical communication and commercial thinking that complements my analytics work.</li></ul></div></div>
         </div>
       </div>
     </section>
@@ -960,10 +363,9 @@
     <section class="section" id="certifications">
       <div class="container">
         <div class="section-header">
-          <div class="section-badge">Credentials & Recognition</div>
+          <div class="section-badge">Learning & Credentials</div>
           <h2 class="section-title">Certifications & Honors</h2>
-          <p class="section-subtitle">Verified professional certifications, competitive selections, and foundational
-            data science programs across industry leaders.</p>
+          <p class="section-subtitle">Selected certifications, training programs, and learning milestones that support my analytics journey.</p>
         </div>
 
         <div class="certifications-grid">
@@ -1123,42 +525,41 @@
             </div>
           </div>
 
-          <!-- Item 5: SkillEra Advanced Data Track -->
+          <!-- Item 5: Marketing and Sales Training — Lingua Stochos -->
           <div class="cert-card cert-card-amber">
             <div class="cert-card-header">
               <div class="cert-issuer-badge">
                 <div class="cert-issuer-icon amber">
                   <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                   </svg>
                 </div>
                 <div class="cert-issuer-info">
-                  <span class="cert-issuer-name">SkillEra</span>
-                  <span class="cert-badge-status status-track">Advanced Track</span>
+                  <span class="cert-issuer-name">Lingua Stochos</span>
+                  <span class="cert-badge-status status-training">2-Month Program</span>
                 </div>
               </div>
-              <div class="cert-credential-type">Specialized Training</div>
+              <div class="cert-credential-type">Certified Training</div>
             </div>
 
-            <h3 class="cert-card-title">Advanced Data Analysis Track</h3>
+            <h3 class="cert-card-title">Marketing and Sales Training — Lingua Stochos</h3>
             <p class="cert-card-desc">
-              Specialized curriculum focusing on statistical evaluation, complex exploratory analysis workflows, metric
-              decomposition, and enterprise decision intelligence.
+              2-month certification program covering marketing strategy, client handling, and sales fundamentals , b2c.
             </p>
 
             <div class="cert-skills-wrap">
-              <span class="cert-skill-tag">Advanced EDA</span>
-              <span class="cert-skill-tag">Statistical Analysis</span>
-              <span class="cert-skill-tag">Python Analytics</span>
-              <span class="cert-skill-tag">Decision Modeling</span>
+              <span class="cert-skill-tag">Marketing Strategy</span>
+              <span class="cert-skill-tag">Client Handling</span>
+              <span class="cert-skill-tag">Sales Fundamentals</span>
+              <span class="cert-skill-tag">B2C Strategy</span>
             </div>
 
             <div class="cert-card-footer">
               <div class="cert-status-meta">
-                <span class="cert-bullet amber">●</span> Cohort Placement
+                <span class="cert-bullet amber">●</span> 2-Month Certification
               </div>
-              <span class="cert-cred-org">SkillEra</span>
+              <span class="cert-cred-org">Lingua Stochos</span>
             </div>
           </div>
 
@@ -1209,10 +610,9 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
-          <div class="section-badge">Get In Touch</div>
-          <h2 class="section-title">Let's Connect & Collaborate</h2>
-          <p class="section-subtitle">Interested in discussing a data analyst opportunity, a pipeline project, or a
-            dashboard build? I'd love to hear from you.</p>
+          <div class="section-badge">Let's Connect</div>
+          <h2 class="section-title">Have a Data Problem?</h2>
+          <p class="section-subtitle">I'm open to Data Analyst opportunities, internships, and freelance analytics projects. Let's talk about the data and the question behind it.</p>
         </div>
 
         <div class="contact-grid">
@@ -1319,34 +719,41 @@
 
           <!-- Message Form Card -->
           <div class="contact-form-card">
-            <form id="contact-form" onsubmit="handleContactSubmit(event)">
+            <!-- Inline Status Banner -->
+            <div id="contact-status-banner" class="contact-status-banner" style="display: none;"></div>
+
+            <iframe name="contact-submit-frame" id="contact-submit-frame" title="Contact submission" style="display:none"></iframe>
+            <form id="contact-form" action="https://formsubmit.co/ahmed.abd5lhafez3@gmail.com" method="POST" target="contact-submit-frame" onsubmit="handleContactSubmit(event)">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
               <div class="form-group">
                 <label for="name" class="form-label">Your Name</label>
-                <input type="text" id="name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
               </div>
 
               <div class="form-group">
                 <label for="email" class="form-label">Your Email</label>
-                <input type="email" id="email" class="form-input" placeholder="e.g. sarah@company.com" required>
+                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@company.com" required>
               </div>
 
               <div class="form-group">
                 <label for="subject" class="form-label">Subject</label>
-                <input type="text" id="subject" class="form-input" placeholder="Data Analyst Role / Project Opportunity"
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Data Analyst Role / Project Opportunity"
                   required>
               </div>
 
               <div class="form-group">
                 <label for="message" class="form-label">Message</label>
-                <textarea id="message" class="form-textarea"
+                <textarea id="message" name="message" class="form-textarea"
                   placeholder="Describe your team, dataset, or project requirements..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%;">
+                <svg id="btn-send-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
-                <span>Send Message</span>
+                <span id="contact-btn-spinner" class="contact-spinner" style="display: none;"></span>
+                <span id="contact-btn-text">Send Message</span>
               </button>
             </form>
           </div>
@@ -1360,10 +767,10 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <span class="footer-brand-title">Ahmed Nasser Abdelhafez</span>
-        <span class="footer-tagline">Data Analyst · Python, SQL, Excel Analytics & Pipelines</span>
+        <span class="footer-tagline">Data Analyst · Python, SQL & Excel</span>
       </div>
       <div class="footer-copy">
-        © 2026 Ahmed Nasser Abdelhafez. Built for high performance &amp; decision-ready insights.
+        © 2026 Ahmed Nasser Abdelhafez. Turning data into clear insights.
       </div>
     </div>
   </footer>
