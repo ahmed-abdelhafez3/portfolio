@@ -3018,3 +3018,23 @@ button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
 .edu-grid h3{font-size:1.05rem;margin-bottom:8px}
 .edu-meta{margin-top:10px;font-size:.88rem;color:var(--text-muted)}
+
+/* --- Skills: consistent chips, richer hover, balanced grid --- */
+.skill-chip{background:color-mix(in srgb,var(--text-primary) 6%,transparent);border-color:color-mix(in srgb,var(--text-primary) 20%,transparent);cursor:default;transition:transform var(--transition-fast),box-shadow var(--transition-fast),background var(--transition-fast),border-color var(--transition-fast),color var(--transition-fast)}
+.skill-chip:hover{background:var(--gradient-primary);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px var(--accent-cyan-glow)}
+.skill-chip.excel:hover{background:var(--gradient-emerald);box-shadow:0 6px 16px var(--accent-emerald-glow)}
+.skill-category-card{overflow:hidden}
+.skill-category-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--gradient-primary);transform:scaleX(0);transform-origin:left;transition:transform var(--transition-normal)}
+.skill-category-card:hover::before{transform:scaleX(1)}
+.skill-category-card:hover{box-shadow:var(--shadow-lg),0 0 22px var(--accent-cyan-glow)}
+.skill-icon-wrap{transition:transform var(--transition-normal)}
+.skill-category-card:hover .skill-icon-wrap{transform:scale(1.1) rotate(-6deg)}
+.skill-chip:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+@media (min-width:1025px){
+  .skills-grid{grid-template-columns:repeat(6,1fr)}
+  .skills-grid .skill-category-card{grid-column:span 2}
+  .skills-grid .skill-category-card:nth-child(4){grid-column:2 / span 2}
+  .skills-grid .skill-category-card:nth-child(5){grid-column:4 / span 2}
+}
+@media (max-width:1024px){.skills-grid .skill-category-card:last-child:nth-child(odd){grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){.skill-chip,.skill-category-card,.skill-category-card::before,.skill-icon-wrap{transition:none}.skill-chip:hover,.skill-category-card:hover .skill-icon-wrap{transform:none}}
