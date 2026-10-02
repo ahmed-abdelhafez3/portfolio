@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Nasser Abdelhafez | Data Analyst Portfolio</title>
+  <meta name="description"
+    content="Ahmed Nasser Abdelhafez — Data Analyst portfolio featuring Python, SQL, Excel, exploratory data analysis, customer segmentation, and interactive dashboards.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="keywords"
+    content="Ahmed Nasser Abdelhafez, Data Analyst, Python, SQL Server, Excel Dashboards, EDA, Data Cleaning, RFM Segmentation, Banha University, DEPI">
+  <meta name="author" content="Ahmed Nasser Abdelhafez">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Ahmed Nasser Abdelhafez | Data Analyst Portfolio">
+  <meta property="og:description"
+    content="Transforming raw, messy data into structured, decision-ready insights using Python, SQL, and Excel.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Nasser Abdelhafez | Data Analyst Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Ambient Background Glows & Grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Ahmed Nasser Abdelhafez - Home">
+        <div class="nav-logo-badge" id="nav-logo-badge">AN</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name" id="nav-logo-name">Ahmed Nasser Abdelhafez</span>
+          <span class="nav-logo-role" id="nav-logo-role"
+            style="display:block; font-size: 0.72rem; color: var(--accent-cyan); font-family: var(--font-mono); font-weight: 500;">DATA
+            ANALYST</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle: Light / Dark -->
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Switch to dark mode" aria-label="Switch to dark mode">
+          <svg class="theme-icon theme-icon-moon" width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          <svg class="theme-icon theme-icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+
+        <a href="#contact" class="btn btn-primary" id="nav-hire-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Get in Touch</span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="status-pill">
+              <span class="status-indicator"></span>
+              <span>Open to Data Analyst Roles, Internships & Freelance Projects</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient-text hero-name-animated" id="hero-name">Ahmed Nasser Abdelhafez</span>
+            </h1>
+
+            <div class="hero-role-wrapper">
+              <span class="hero-role">&gt; Data Analyst</span>
+              <span class="hero-role-tag dynamic-role-badge" id="hero-rotating-tag">Python · SQL · Excel</span>
+            </div>
+
+            <p class="hero-intro">
+Data Analyst who turns <strong>raw, messy data into clear business insights</strong> using Python, SQL, Excel and Power BI.
+</p>
+
+            <p class="hero-supporting-text">
+Built 6 analytics projects: a 541K-transaction RFM pipeline, a SQL Server star schema, a cleaned booking dataset, and interactive Excel and Power BI dashboards.
+</p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>View My Projects</span>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+              <a href="Ahmed-Nasser-Abdelhafez-Data-Analyst-CV.pdf" class="btn btn-secondary" download>
+                <span>Download Resume</span>
+              </a>
+            </div>
+
+            <div class="hero-social-links">
+              <a href="https://linkedin.com/in/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn Profile" aria-label="LinkedIn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href="https://github.com/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub Profile" aria-label="GitHub">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </a>
+              <a href="mailto:ahmed.abd5lhafez3@gmail.com" class="social-icon-btn" title="Send Email" aria-label="Email">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-telemetry-wrapper">
+<div class="hero-photo-card">
+<img class="hero-photo" src="assets/profile.jpg" alt="Ahmed Nasser Abdelhafez" width="320" height="320">
+<div class="hero-stack"><span>Core stack</span><strong>Python · SQL · Excel · Power BI</strong></div>
+<div class="hero-stack"><span>Based in</span><strong>Banha, Egypt</strong></div>
+</div>
+          </div>
+        </div>
+
+        <div class="hero-stats-banner">
+          <div class="stats-banner-grid">
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number" data-target="541909">0</span></div><div class="stat-label">Largest Dataset</div><div class="stat-desc">Online Retail transactions analyzed</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">45%</span></div><div class="stat-label">Memory Reduction</div><div class="stat-desc">Pandas optimization in Superstore analysis</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">RFM</span></div><div class="stat-label">Customer Segmentation</div><div class="stat-desc">Recency, Frequency & Monetary analysis</div></div>
+            <div class="stat-item"><div class="stat-number-wrapper"><span class="stat-number">6</span></div><div class="stat-label">Analytics Projects</div><div class="stat-desc">Python · SQL · Excel</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Who I Am</div>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-subtitle">Computer Science foundations combined with practical data analysis and business communication.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <p class="about-intro-text">
+              I'm a <strong>Data Analyst</strong> working with Python, SQL and Excel. I study Computer Science & AI at Benha University. I enjoy turning raw, messy datasets into structured analysis that people can actually use to understand a business problem.
+            </p>
+
+            <div class="about-highlight-box">
+              <p>
+                Through the <strong>Digital Egypt Pioneers Initiative (DEPI)</strong> and my personal projects, I've built hands-on experience in data cleaning, exploratory data analysis, feature engineering, customer segmentation, SQL workflows, and Excel dashboard development.
+              </p>
+            </div>
+
+            <p class="about-body-text">
+              My experience in marketing at <strong>Lingua Stochos</strong> adds a business perspective to my technical work. It helps me think about customer behavior, communication, conversion, and the practical questions behind the numbers.
+            </p>
+
+            <div class="career-objective-card">
+              <div class="objective-header"><span>Career Focus</span></div>
+              <p class="objective-text">I'm currently seeking Junior Data Analyst opportunities, internships, and freelance projects where I can use Python, SQL, and Excel to solve real data problems and communicate actionable insights.</p>
+            </div>
+          </div>
+
+          <div class="credentials-stack">
+            <div class="credential-card">
+              <div class="cred-icon-header"><div class="cred-icon blue">🎓</div><div><h3 class="cred-title">B.Sc. Computer Science & AI</h3><div class="cred-institution">Benha University · 2025–2029</div></div></div>
+              <p class="credential-copy">Building strong foundations in programming, algorithms, databases, object-oriented programming, and computer science concepts.</p>
+            </div>
+            <div class="credential-card">
+              <div class="cred-icon-header"><div class="cred-icon emerald"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><div><h3 class="cred-title">Data Analysis Training</h3><div class="cred-institution">DEPI · Data Analysis Track · Ongoing</div></div></div>
+              <p class="credential-copy">Hands-on practice with Python, SQL, Excel reporting, data preparation, analysis, and business-oriented analytics projects.</p>
+            </div>
+            <div class="credential-card">
+              <div class="cred-icon-header"><div class="cred-icon purple">💼</div><div><h3 class="cred-title">Business Perspective</h3><div class="cred-institution">Marketing Specialist · Lingua Stochos</div></div></div>
+              <p class="credential-copy">Real-world exposure to customer communication and sales gives my analytics work a stronger business context.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">What I Work With</div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">A practical toolkit for cleaning, analyzing, querying, and communicating data.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category-card">
+            <div class="skill-card-top"><div class="skill-icon-wrap">⌘</div><h3 class="skill-category-title">Python & Analytics</h3></div>
+            <p class="skill-card-description">My main environment for data cleaning, EDA, feature engineering, and analysis.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">Python</span><span class="skill-chip primary">pandas</span><span class="skill-chip primary">NumPy</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span><span class="skill-chip">Jupyter Notebook</span><span class="skill-chip">OOP</span></div>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-card-top"><div class="skill-icon-wrap skill-icon-emerald">⌁</div><h3 class="skill-category-title">Data Analysis</h3></div>
+            <p class="skill-card-description">Methods I use to make datasets reliable and uncover meaningful patterns.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">Data Cleaning</span><span class="skill-chip primary">EDA</span><span class="skill-chip">Feature Engineering</span><span class="skill-chip">Missing Values</span><span class="skill-chip">IQR Outliers</span><span class="skill-chip">Correlation Analysis</span><span class="skill-chip primary">RFM Segmentation</span></div>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-card-top"><div class="skill-icon-wrap skill-icon-purple">◫</div><h3 class="skill-category-title">SQL & Databases</h3></div>
+            <p class="skill-card-description">Using SQL to query, validate, aggregate, and prepare data for reporting.</p>
+            <div class="skill-tags-group"><span class="skill-chip primary">SQL</span><span class="skill-chip">SQL Server</span><span class="skill-chip">SQLite</span><span class="skill-chip">JOINs</span><span class="skill-chip">GROUP BY</span><span class="skill-chip">CTEs</span><span class="skill-chip">Aggregations</span><span class="skill-chip">pyodbc</span></div>
+          </div>
+
+          <div class="skill-category-card">
+            <div class="skill-card-top"><div class="skill-icon-wrap skill-icon-amber">▦</div><h3 class="skill-category-title">Excel & Reporting</h3></div>
+            <p class="skill-card-description">Building interactive reports and dashboards that make business metrics easy to explore.</p>
+            <div class="skill-tags-group"><span class="skill-chip excel">Excel</span><span class="skill-chip excel">PivotTables</span><span class="skill-chip excel">PivotCharts</span><span class="skill-chip excel">Slicers</span><span class="skill-chip excel">XLOOKUP</span><span class="skill-chip excel">VLOOKUP</span><span class="skill-chip excel">INDEX-MATCH</span><span class="skill-chip excel">SUMIFS</span><span class="skill-chip excel">Conditional Formatting</span></div>
+          </div>
+        <div class="skill-category-card">
+<div class="skill-card-top"><div class="skill-icon-wrap skill-icon-purple">📊</div><h3 class="skill-category-title">BI & Dashboards</h3></div>
+<p class="skill-card-description">Dashboards that let stakeholders filter and explore business metrics.</p>
+<div class="skill-tags-group"><span class="skill-chip primary">Power BI</span><span class="skill-chip">DAX</span><span class="skill-chip excel">Excel Dashboards</span><span class="skill-chip">Slicers</span></div>
+</div>
+
+</div>
+
+        <div class="skills-note"><strong>Current focus:</strong> Python · SQL · Excel · Power BI</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Selected Work</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Hands-on projects showing how I clean data, answer business questions, and communicate insights.</p>
+        </div>
+
+        <div class="project-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="python">Python</button>
+          <button class="filter-btn" data-filter="sql">SQL</button>
+          <button class="filter-btn" data-filter="excel">Excel</button>
+          <button class="filter-btn" data-filter="powerbi">Power BI</button>
+          <button class="filter-btn" data-filter="eda">EDA & Cleaning</button>
+        </div>
+
+        <div class="projects-grid" id="projects-container">
+          <article class="project-card" data-category="python eda" data-project-id="superstore">
+            <div class="project-shot"><img src="assets/superstore.jpg" alt="Correlation heatmap from the Superstore analysis" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">Python · EDA</span></div>
+            <h3 class="project-title">Superstore Sales Analysis</h3>
+            <p class="project-desc">Explored 9,994 retail orders to find where profit is lost. Discounts turned out to be the main driver of weak margins.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">-0.86</span><span class="project-metric-label">Discount vs margin</span></div><div class="project-metric-box"><span class="project-metric-num">9,994</span><span class="project-metric-label">Orders</span></div><div class="project-metric-box"><span class="project-metric-num">-45%</span><span class="project-metric-label">Memory use</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Python</span><span class="tech-tag">pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Seaborn</span></div><div class="project-card-actions"><a href="https://github.com/ahmed-abdelhafez3/superstore-eda-project" target="_blank" rel="noopener noreferrer" class="btn-github-link">View repository ↗</a></div></div>
+          </article>
+          <article class="project-card" data-category="python sql eda" data-project-id="retail">
+            <div class="project-shot"><img src="assets/retail.jpg" alt="Monthly revenue, orders by weekday and top products" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">Python · SQL · RFM</span></div>
+            <h3 class="project-title">Online Retail Analytics</h3>
+            <p class="project-desc">End-to-end pipeline on 541K transactions: cleaning, RFM customer segmentation, seasonality and country analysis.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">541K</span><span class="project-metric-label">Transactions</span></div><div class="project-metric-box"><span class="project-metric-num">4,300+</span><span class="project-metric-label">Customers</span></div><div class="project-metric-box"><span class="project-metric-num">38</span><span class="project-metric-label">Countries</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Python</span><span class="tech-tag">SQL</span><span class="tech-tag">pandas</span><span class="tech-tag">RFM</span></div><div class="project-card-actions"></div></div>
+          </article>
+          <article class="project-card" data-category="sql" data-project-id="warehouse">
+            <div class="project-shot"><img src="assets/warehouse.jpg" alt="Month-over-month sales growth query result" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">SQL Server · Data Warehouse</span></div>
+            <h3 class="project-title">Retail Data Warehouse</h3>
+            <p class="project-desc">Star schema data warehouse on SQL Server with analytical queries, views and stored procedures.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">15</span><span class="project-metric-label">Queries</span></div><div class="project-metric-box"><span class="project-metric-num">5 + 1</span><span class="project-metric-label">Dim + fact tables</span></div><div class="project-metric-box"><span class="project-metric-num">2 + 2</span><span class="project-metric-label">Views + procedures</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">SQL Server</span><span class="tech-tag">T-SQL</span><span class="tech-tag">Star Schema</span></div><div class="project-card-actions"></div></div>
+          </article>
+          <article class="project-card" data-category="python sql eda" data-project-id="spacetourism">
+            <div class="project-shot"><img src="assets/spacetourism.jpg" alt="Age distribution before and after cleaning" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">SQL · Python · Cleaning</span></div>
+            <h3 class="project-title">Space Tourism Bookings</h3>
+            <p class="project-desc">Raw booking data cleaned in Python and written back to SQL Server. Outlier handling repaired the price correlation.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">0.12 → 0.84</span><span class="project-metric-label">Price correlation</span></div><div class="project-metric-box"><span class="project-metric-num">4,517</span><span class="project-metric-label">Missing values filled</span></div><div class="project-metric-box"><span class="project-metric-num">10,180 → 10,000</span><span class="project-metric-label">Rows</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">SQL Server</span><span class="tech-tag">Python</span><span class="tech-tag">pandas</span></div><div class="project-card-actions"><a href="https://github.com/ahmed-abdelhafez3/space_tourism_bookings" target="_blank" rel="noopener noreferrer" class="btn-github-link">View repository ↗</a></div></div>
+          </article>
+          <article class="project-card" data-category="excel" data-project-id="bikesales">
+            <div class="project-shot"><img src="assets/bikesales.jpg" alt="Bike Sales Excel dashboard with slicers" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">Excel · Dashboard</span></div>
+            <h3 class="project-title">Bike Sales Dashboard</h3>
+            <p class="project-desc">Interactive Excel dashboard on how gender, region, education, age and commute distance relate to bike purchases.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">4</span><span class="project-metric-label">Linked charts</span></div><div class="project-metric-box"><span class="project-metric-num">3</span><span class="project-metric-label">Slicers</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Excel</span><span class="tech-tag">PivotTables</span><span class="tech-tag">Slicers</span></div><div class="project-card-actions"></div></div>
+          </article>
+          <article class="project-card" data-category="powerbi" data-project-id="blinkit">
+            <div class="project-shot"><img src="assets/blinkit.jpg" alt="Blinkit Power BI dashboard" loading="lazy"></div>
+            <div class="project-card-header"><span class="project-context-badge">Power BI · Dashboard</span></div>
+            <h3 class="project-title">Blinkit Analysis</h3>
+            <p class="project-desc">Power BI dashboard covering sales growth, customer segments and stock for a quick-delivery business.</p>
+            <div class="project-metrics-grid"><div class="project-metric-box"><span class="project-metric-num">25K</span><span class="project-metric-label">Customers</span></div><div class="project-metric-box"><span class="project-metric-num">544K</span><span class="project-metric-label">Conversions</span></div><div class="project-metric-box"><span class="project-metric-num">2.97M</span><span class="project-metric-label">Revenue</span></div></div>
+            <div class="project-footer"><div class="project-tech-chips"><span class="tech-tag">Power BI</span><span class="tech-tag">DAX</span></div><div class="project-card-actions"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header"><div class="section-badge">For Teams & Clients</div><h2 class="section-title">What I Can Help With</h2><p class="section-subtitle">Practical analytics services focused on turning your data into something clear and useful.</p></div>
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon-box">🧹</div><h3 class="service-title">Clean & Prepare Data</h3><p class="service-desc">Turn messy spreadsheets or CSV datasets into structured, analysis-ready data.</p><ul class="service-deliverables"><li class="deliverable-item">Missing values & duplicates</li><li class="deliverable-item">Data type & format cleanup</li><li class="deliverable-item">Outlier checks</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">📈</div><h3 class="service-title">Analyze Business Data</h3><p class="service-desc">Explore trends, relationships, customer behavior, and performance using Python and SQL.</p><ul class="service-deliverables"><li class="deliverable-item">EDA & KPI analysis</li><li class="deliverable-item">Correlation & segment analysis</li><li class="deliverable-item">Actionable findings</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">📊</div><h3 class="service-title">Excel Dashboards</h3><p class="service-desc">Build interactive Excel reports that help stakeholders explore KPIs and customer segments.</p><ul class="service-deliverables"><li class="deliverable-item">PivotTables & PivotCharts</li><li class="deliverable-item">Slicers & dynamic reporting</li><li class="deliverable-item">KPI-focused layouts</li></ul></div>
+          <div class="service-card"><div class="service-icon-box">🗃️</div><h3 class="service-title">SQL Analysis & Reporting</h3><p class="service-desc">Query relational data and create reusable analysis queries for business reporting.</p><ul class="service-deliverables"><li class="deliverable-item">Joins & aggregations</li><li class="deliverable-item">CTEs & filtering</li><li class="deliverable-item">SQL Server workflows</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header"><div class="section-badge">My Journey</div><h2 class="section-title">Experience & Training</h2><p class="section-subtitle">A combination of structured training, hands-on projects, and real business communication.</p></div>
+        <div class="timeline-container">
+          <div class="timeline-item"><div class="timeline-node"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Data Analyst Trainee</h3><span class="timeline-period">Jul 2026 – Present</span></div><div class="timeline-org">Digital Egypt Pioneers Initiative (DEPI) · CLS</div><ul class="timeline-points"><li class="timeline-point">Developing practical skills in data cleaning, EDA, SQL, Excel reporting, and analytics workflows.</li><li class="timeline-point">Applying Python and pandas to hands-on datasets and business-oriented analysis projects.</li><li class="timeline-point">Building a portfolio around real analysis questions, visualization, and reporting.</li></ul></div></div>
+          <div class="timeline-item"><div class="timeline-node purple"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Advanced Data Analysis Track</h3><span class="timeline-period">Selected Cohort</span></div><div class="timeline-org">SkillEra · Google & ITI Build with AI: Masr Edition</div><ul class="timeline-points"><li class="timeline-point">Selected for the Advanced Data Analysis track following participation in Build with AI: Masr Edition.</li><li class="timeline-point">Strengthening applied data analysis and statistical reasoning through structured training.</li></ul></div></div>
+          <div class="timeline-item"><div class="timeline-node emerald"></div><div class="timeline-content-card"><div class="timeline-meta"><h3 class="timeline-role">Marketing Specialist</h3><span class="timeline-period">Apr 2026 – Present</span></div><div class="timeline-org">Lingua Stochos · Remote</div><ul class="timeline-points"><li class="timeline-point">Handle client communication and support sales activities for educational offerings.</li><li class="timeline-point">Contributed to around 200 inquiries and 10 enrollments during the tracked period.</li><li class="timeline-point">Built practical communication and commercial thinking that complements my analytics work.</li></ul></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS & HONORS SECTION -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Learning & Credentials</div>
+          <h2 class="section-title">Certifications & Honors</h2>
+          <p class="section-subtitle">Selected certifications, training programs, and learning milestones that support my analytics journey.</p>
+        </div>
+
+        <div class="certifications-grid">
+          <!-- Item 1: IBM SkillsBuild Data Fundamentals -->
+          <div class="cert-card cert-card-blue">
+            <div class="cert-card-header">
+              <div class="cert-issuer-badge">
+                <div class="cert-issuer-icon blue">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                  </svg>
+                </div>
+                <div class="cert-issuer-info">
+                  <span class="cert-issuer-name">IBM SkillsBuild</span>
+                  <span class="cert-badge-status status-verified">Course</span>
+                </div>
+              </div>
+              <div class="cert-credential-type">Course</div>
+            </div>
+
+            <h3 class="cert-card-title">Data Fundamentals Certification</h3>
+            <p class="cert-card-desc">
+              Comprehensive grounding in data collection principles, quality assurance, relational data modeling,
+              lifecycle management, and translating raw data into business insights.
+            </p>
+
+            <div class="cert-skills-wrap">
+              <span class="cert-skill-tag">Data Fundamentals</span>
+              <span class="cert-skill-tag">Data Cleaning</span>
+              <span class="cert-skill-tag">Relational Schemas</span>
+              <span class="cert-skill-tag">Business Analytics</span>
+            </div>
+
+            <div class="cert-card-footer">
+              <div class="cert-status-meta">
+                <span class="cert-bullet blue">●</span> Completed Course
+              </div>
+              <span class="cert-cred-org">IBM SkillsBuild</span>
+            </div>
+          </div>
+
+
+          <!-- Item 3: Oracle University - AI for You -->
+          <div class="cert-card cert-card-red">
+            <div class="cert-card-header">
+              <div class="cert-issuer-badge">
+                <div class="cert-issuer-icon red">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="cert-issuer-info">
+                  <span class="cert-issuer-name">Oracle University</span>
+                  <span class="cert-badge-status status-verified">Course</span>
+                </div>
+              </div>
+              <div class="cert-credential-type">Artificial Intelligence</div>
+            </div>
+
+            <h3 class="cert-card-title">AI for You Certification</h3>
+            <p class="cert-card-desc">
+              Exploration of modern artificial intelligence principles, machine learning models, predictive
+              capabilities, and ethical implementation across modern data-driven enterprises.
+            </p>
+
+            <div class="cert-skills-wrap">
+              <span class="cert-skill-tag">Artificial Intelligence</span>
+              <span class="cert-skill-tag">Machine Learning</span>
+              <span class="cert-skill-tag">Predictive Analytics</span>
+              <span class="cert-skill-tag">Model Architecture</span>
+            </div>
+
+            <div class="cert-card-footer">
+              <div class="cert-status-meta">
+                <span class="cert-bullet red">●</span> Training Course
+              </div>
+              <span class="cert-cred-org">Oracle</span>
+            </div>
+          </div>
+
+          <!-- Item 4: Build with AI: Masr Edition (Honor) -->
+          <div class="cert-card cert-card-purple">
+            <div class="cert-card-header">
+              <div class="cert-issuer-badge">
+                <div class="cert-issuer-icon purple">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <div class="cert-issuer-info">
+                  <span class="cert-issuer-name">Google & ITI</span>
+                  <span class="cert-badge-status status-honor">Competitive Honor</span>
+                </div>
+              </div>
+              <div class="cert-credential-type">Selected Cohort</div>
+            </div>
+
+            <h3 class="cert-card-title">Build with AI: Masr Edition — Selected Cohort</h3>
+            <p class="cert-card-desc">
+              Selected through standout participation in Google and Information Technology Institute (ITI) Masr Edition,
+              earning direct qualification into advanced data analytics training cohorts.
+            </p>
+
+            <div class="cert-skills-wrap">
+              <span class="cert-skill-tag">Honor & Distinction</span>
+              <span class="cert-skill-tag">Competitive Selection</span>
+              <span class="cert-skill-tag">Applied AI</span>
+              <span class="cert-skill-tag">Google & ITI</span>
+            </div>
+
+            <div class="cert-card-footer">
+              <div class="cert-status-meta">
+                <span class="cert-bullet purple">●</span> Standout Selection
+              </div>
+              <span class="cert-cred-org">Google & ITI Masr</span>
+            </div>
+          </div>
+
+          <!-- Item 5: Marketing and Sales Training — Lingua Stochos -->
+          <div class="cert-card cert-card-amber">
+            <div class="cert-card-header">
+              <div class="cert-issuer-badge">
+                <div class="cert-issuer-icon amber">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <div class="cert-issuer-info">
+                  <span class="cert-issuer-name">Lingua Stochos</span>
+                  <span class="cert-badge-status status-training">2-Month Program</span>
+                </div>
+              </div>
+              <div class="cert-credential-type">Certified Training</div>
+            </div>
+
+            <h3 class="cert-card-title">Marketing and Sales Training — Lingua Stochos</h3>
+            <p class="cert-card-desc">
+              2-month certification program covering marketing strategy, client handling, and sales fundamentals , b2c.
+            </p>
+
+            <div class="cert-skills-wrap">
+              <span class="cert-skill-tag">Marketing Strategy</span>
+              <span class="cert-skill-tag">Client Handling</span>
+              <span class="cert-skill-tag">Sales Fundamentals</span>
+              <span class="cert-skill-tag">B2C Strategy</span>
+            </div>
+
+            <div class="cert-card-footer">
+              <div class="cert-status-meta">
+                <span class="cert-bullet amber">●</span> 2-Month Training
+              </div>
+              <span class="cert-cred-org">Lingua Stochos</span>
+            </div>
+          </div>
+
+          <!-- Item 6: Digital Egypt Pioneers Initiative (DEPI) -->
+          <div class="cert-card cert-card-emerald">
+            <div class="cert-card-header">
+              <div class="cert-issuer-badge">
+                <div class="cert-issuer-icon emerald">
+                  <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                </div>
+                <div class="cert-issuer-info">
+                  <span class="cert-issuer-name">MCIT · CLS</span>
+                  <span class="cert-badge-status status-verified">Data Analysis Track</span>
+                </div>
+              </div>
+              <div class="cert-credential-type">Training Track</div>
+            </div>
+
+            <h3 class="cert-card-title">DEPI Data Analyst Trainee</h3>
+            <p class="cert-card-desc">
+              Data analysis training through the Digital Egypt Pioneers Initiative (DEPI),
+              delivering hands-on production data pipelines, SQL Server ETL, and interactive analytics.
+            </p>
+
+            <div class="cert-skills-wrap">
+              <span class="cert-skill-tag">DEPI Scholarship</span>
+              <span class="cert-skill-tag">Python Pipelines</span>
+              <span class="cert-skill-tag">SQL Server ETL</span>
+              <span class="cert-skill-tag">Executive Reporting</span>
+            </div>
+
+            <div class="cert-card-footer">
+              <div class="cert-status-meta">
+                <span class="cert-bullet emerald">●</span> Ongoing Training
+              </div>
+              <span class="cert-cred-org">DEPI / CLS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+<section class="section" id="education">
+<div class="container">
+<div class="section-header">
+<div class="section-badge">Background</div>
+<h2 class="section-title">Education</h2>
+<p class="section-subtitle">Academic background and structured data training.</p>
+</div>
+<div class="edu-grid">
+<div class="about-card"><h3>B.Sc. in Computer Science and Artificial Intelligence</h3><p>Faculty of Computers and Artificial Intelligence, Banha University</p><p class="edu-meta">2025 – 2029 (Expected)</p></div>
+<div class="about-card"><h3>Digital Egypt Pioneers Initiative (DEPI) — Data Analysis Track</h3><p>In partnership with CLS. Statistical analysis, SQL and Excel reporting on real retail datasets.</p><p class="edu-meta">July 2026 – Present</p></div>
+<div class="about-card"><h3>Languages</h3><p>Arabic (Native) · English (Conversational)</p><p class="edu-meta">ICPC Competitive Programming Team, Banha University (2025 – 2026)</p></div>
+</div>
+</div>
+</section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Let's Connect</div>
+          <h2 class="section-title">Have a Data Problem?</h2>
+          <p class="section-subtitle">I'm open to Data Analyst opportunities, internships, and freelance analytics projects. Let's talk about the data and the question behind it.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Channels Card -->
+          <div class="contact-info-card">
+            <div>
+              <div class="contact-header">
+                <h3>Start a Conversation</h3>
+                <p>Feel free to reach out directly via email, phone, LinkedIn, or GitHub. I typically respond within 24
+                  hours.</p>
+              </div>
+
+              <div class="contact-channels">
+                <!-- Email -->
+                <div class="contact-channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon">
+                      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">Email Address</div>
+                      <a href="mailto:ahmed.abd5lhafez3@gmail.com" class="channel-val"
+                        title="Click to open email client">ahmed.abd5lhafez3@gmail.com</a>
+                    </div>
+                  </div>
+                  <div class="channel-actions">
+                    <a href="mailto:ahmed.abd5lhafez3@gmail.com" class="channel-action channel-action-email">Email Me <span aria-hidden="true">›</span></a>
+                  </div>
+                </div>
+
+                <!-- Phone & WhatsApp -->
+                <div class="contact-channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon channel-icon-whatsapp">
+                      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                          d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.12-.22-.19-.47-.31z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">Phone & WhatsApp</div>
+                      <a href="https://wa.me/201015365084" target="_blank" rel="noopener noreferrer" class="channel-val"
+                        title="Click to chat on WhatsApp">+20 101 536 5084</a>
+                    </div>
+                  </div>
+                  <div class="channel-actions">
+                    <a href="https://wa.me/201015365084" target="_blank" rel="noopener noreferrer"
+                      class="channel-action channel-action-whatsapp">WhatsApp <span aria-hidden="true">›</span></a>
+                  </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="contact-channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon">
+                      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                          d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">LinkedIn Profile</div>
+                      <a href="https://linkedin.com/in/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
+                        class="channel-val">in/ahmed-abdelhafez3</a>
+                    </div>
+                  </div>
+                  <a href="https://linkedin.com/in/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
+                    class="channel-action">Visit Profile <span aria-hidden="true">↗</span></a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="contact-channel-item">
+                  <div class="channel-left">
+                    <div class="channel-icon">
+                      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                          d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="channel-label">GitHub Repositories</div>
+                      <a href="https://github.com/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
+                        class="channel-val">github.com/ahmed-abdelhafez3</a>
+                    </div>
+                  </div>
+                  <a href="https://github.com/ahmed-abdelhafez3" target="_blank" rel="noopener noreferrer"
+                    class="channel-action channel-action-github">View Repos <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-availability">📍 Open to <strong>on-site</strong>, <strong>hybrid</strong>, and <strong>remote</strong> roles.</div>
+          </div>
+
+          <!-- Message Form Card -->
+          <div class="contact-form-card">
+            <!-- Inline Status Banner -->
+            <div id="contact-status-banner" class="contact-status-banner" style="display: none;"></div>
+
+            <form id="contact-form" action="https://formsubmit.co/ahmed.abd5lhafez3@gmail.com" method="POST" onsubmit="handleContactSubmit(event)">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_template" value="table">
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Your Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. sarah@company.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="Data Analyst Role / Project Opportunity"
+                  required>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" class="form-textarea"
+                  placeholder="Describe your team, dataset, or project requirements..." required></textarea>
+              </div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-full">
+                <svg id="btn-send-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <span id="contact-btn-spinner" class="contact-spinner" hidden></span>
+                <span id="contact-btn-text">Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="footer-brand-title">Ahmed Nasser Abdelhafez</span>
+        <span class="footer-tagline">Data Analyst · Python, SQL & Excel</span>
+      </div>
+      <div class="footer-copy">
+        © 2026 Ahmed Nasser Abdelhafez. Turning data into clear insights.
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-container" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close details">✕</button>
+      <div class="modal-body" id="modal-content-slot">
+        <!-- Content will be injected dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notification" id="toast" role="status" aria-live="polite">
+    <svg width="20" height="20" fill="none" stroke="var(--accent-cyan)" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
