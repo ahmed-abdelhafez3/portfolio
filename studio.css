@@ -58,7 +58,7 @@ article{animation:none}
 article,.tools div,.certs button,.social button{position:relative;transition:transform .22s ease-out,box-shadow .24s,border-color .24s}
 .certs span{background:var(--panel);border:0;aspect-ratio:1.43}
 .certs img{object-fit:cover}
-.certs img[src$="Build.jpg"]{object-fit:fill;width:105%;height:159%;left:3%;top:-4.5%}
+.certs img[src$="Build.jpg"]{object-fit:fill;width:98%;height:159%;left:6.5%;top:-8.5%}
 .certs span:has([src$="oracle.webp"]){background:linear-gradient(120deg,#20304a,#0d1522)}
 .certs img[src$="oracle.webp"]{width:49%;height:auto;top:-18%;left:25.5%;object-fit:contain}
 .certs span:has([src$="marketing.webp"]) img{object-fit:contain;background:white}
@@ -77,3 +77,4 @@ article,.tools div,.certs button,.social button{position:relative;transition:tra
 @media(max-width:950px) and (min-width:741px){.portrait{bottom:10%;width:96%}.visual svg{top:24%}h1{font-size:4.8vw}}
 @media(max-width:740px){.role{font-size:17px}.portrait{width:93%;left:0}.visual svg{top:16%}}
 @media(prefers-reduced-motion:reduce){body:after{display:none}article:hover,.tools div:hover,.certs button:hover{transform:none}}
+.certs img[src$="IBM.jpg"]{object-fit:contain;background:#1c3193}.certs button{display:block}.certs button span{margin-bottom:12px}
