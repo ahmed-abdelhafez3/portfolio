@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
-:root{--bg:#050608;--fg:#f7f8fa;--soft:#b1b8c3;--line:#292e36;--panel:#101319;--blue:#8db6e6;scroll-behavior:smooth;color-scheme:dark}
-.light{--bg:#f8fafc;--fg:#111823;--panel:white;--soft:#424f62;--blue:#34649c;--line:#ced5df;color-scheme:light}
+:root{--glow:65 132 214;--bg:#070c15;--fg:#f7f8fa;--soft:#b1b8c3;--line:#243247;--panel:#0e1725;--blue:#8db6e6;scroll-behavior:smooth;color-scheme:dark}
+:root.light{--glow:88 148 202;--bg:#f8fafc;--fg:#111823;--panel:white;--soft:#424f62;--blue:#214f84;--line:#bfcee0;color-scheme:light}
 body{margin:auto;width:min(1160px,90%);background:var(--bg);color:var(--fg);font:16px/1.55 Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;background:none;border:0;padding:0;transition:.22s}
 a:hover,button:hover,b,small,.actions a,.certs a{color:var(--blue)}
@@ -36,8 +36,6 @@ dialog{width:min(95vw,1024px);padding:20px;color:inherit}dialog::backdrop{backgr
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Pointer lighting stays behind the content. */
-:root{--bg:#070c15;--panel:#0e1725;--line:#243247;--glow:65 132 214}
-.light{--glow:88 148 202}
 body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2}
 body:before{background:radial-gradient(ellipse at 77% 20%,rgb(var(--glow)/.13),transparent 50%),radial-gradient(ellipse at 5% 88%,rgb(67 95 181/.09),transparent 46%)}
 body:after{z-index:-1;background:radial-gradient(420px at var(--mx,70%) var(--my,35%),rgb(var(--glow)/.12),transparent);opacity:0;transition:opacity .4s}
@@ -78,3 +76,26 @@ article,.tools div,.certs button,.social button{position:relative;transition:tra
 @media(max-width:740px){.role{font-size:17px}.portrait{width:93%;left:0}.visual svg{top:16%}}
 @media(prefers-reduced-motion:reduce){body:after{display:none}article:hover,.tools div:hover,.certs button:hover{transform:none}}
 .certs img[src$="IBM.jpg"]{object-fit:contain;background:#1c3193}.certs button{display:block}.certs button span{margin-bottom:12px}
+
+:root.light body:before{opacity:.65}
+:root.light body.tracking:after{opacity:.55}
+:root.light .visual circle{fill:var(--blue)}
+:root.light :is(input,textarea)::placeholder{color:#526278;opacity:1}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+nav a,.actions a{position:relative}
+nav a:after,.actions a:after{content:"";position:absolute;bottom:-4px;inset-inline:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+[dir=rtl] :is(nav,.actions) a:after{transform-origin:right}
+:is(nav,.actions) a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes rise{from{opacity:.65;translate:0 13px}to{opacity:1;translate:0 0}}
+ .arriving:not([hidden]){animation:rise .48s cubic-bezier(.2,.7,.25,1) var(--delay,0ms) backwards}
+ dialog[open]{animation:rise .24s ease-out}
+ .filters button:active,.cta a:active{transform:scale(.97)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .stats strong,article h3,.row strong,.tools b{transition:transform .32s ease,color .32s ease}
+ .stats div:hover strong,article:hover h3,.row:hover strong{transform:translateY(-3px);color:var(--blue)}
+ .tools b{display:inline-block}
+ .tools div:hover b{transform:translateY(-2px) rotate(-6deg) scale(1.1)}
+ .filters button:hover{transform:translateY(-2px);border-color:var(--blue)}
+}

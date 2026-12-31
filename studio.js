@@ -82,3 +82,19 @@ document.addEventListener('pointermove',event=>{
  })
 },{passive:true})
 doc.addEventListener('pointerleave',()=>document.body.classList.remove('tracking'))
+
+// Animate each group once, keeping content readable without JavaScript.
+if('IntersectionObserver' in window && !reduced.matches){
+ const reveal=new IntersectionObserver(entries=>{
+  let order=0
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const item=entry.target
+   reveal.unobserve(item)
+   item.style.setProperty('--delay',Math.min(order++,4)*55+'ms')
+   item.classList.add('arriving')
+   item.addEventListener('animationend',()=>item.classList.remove('arriving'),{once:true})
+  }
+ },{threshold:0.08})
+ each('.stats>div,.tools>div,article,.row,.certs>div,main section h2',item=>reveal.observe(item))
+}
