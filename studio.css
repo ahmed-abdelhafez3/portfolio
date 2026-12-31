@@ -110,7 +110,8 @@ html[dir=rtl] .visual .portrait img{transform:none}
 }
 .portrait img,.augment{pointer-events:none}
 .augment,.augment canvas,.augment i,.augment:after{position:absolute;inset:0;width:100%;height:100%}
-.augment{mask:url(assets/silhouette.svg) center/contain no-repeat}
+.portrait>img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.augment{mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIj4KPGRlZnM+PGZpbHRlciBpZD0ic29mdCI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMi4yIi8+PC9maWx0ZXI+PC9kZWZzPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsdGVyPSJ1cmwoI3NvZnQpIiBkPSJNMjMgODAwIFEzMCA3MzUgNDggNjgwIEM4MiA1OTkgMTIzIDU4MCAyMjAgNTIzIFEyMjQgNTA3IDI0MyA0OTIgTDI4MiA0NDUgUTI5MCA0MzggMzE3IDQzNiBMMzE2IDQwNyBRMjk5IDM4NiAyOTQgMzU0IFEyODAgMzU3IDI2NiAzMDYgUTI1MSAyNDkgMjc2IDI2NiBDMjYxIDIxNCAyNzggMTM5IDI5NiAxMjIgUTM5MCAxOCA0OTQgMTIwIFE1MzMgMTY2IDUyNCAyNjMgUTU1MSAyNDEgNTM2IDMwOCBRNTIzIDM1NyA1MDUgMzUzIEw0OTIgMzk2IEw0OTMgNDU3IFE1MTIgNDYxIDUyMSA0ODMgTDU0NyA1MjEgUTU2NiA1MzEgNTczIDUzOSBMNjc2IDU3OCBRNzI2IDU5OCA3NDMgNjYxIEw3NjEgNzI0IEw3NjkgODAwWiIvPgo8L3N2Zz4K) center/contain no-repeat}
 .visual .portrait .augment img{mask:none;clip-path:inset(0 0 0 var(--cut))}
 .augment i{left:var(--cut);width:2px;opacity:var(--beam);background:linear-gradient(transparent 6%,#55cbff 34%,white 54%,#50cfff 79%,transparent 97%);filter:drop-shadow(0 0 5px #0af) drop-shadow(0 0 10px #17baff)}
 .augment:after{content:"";opacity:var(--iris);background:radial-gradient(circle at 55.95% 34.2%,#c8ffff,#06caff77 1.2%,transparent 4%);mix-blend-mode:screen}
