@@ -11,7 +11,6 @@ $('#theme').onclick=()=>{
 }
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
-each('.social button',b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'))
 each('.filters button',(b,i)=>b.onclick=()=>{
  each('.filters button',x=>x.setAttribute('aria-pressed',x===b))
  each('article',x=>x.hidden=i!==0&&!x.dataset.tags.includes(b.textContent))
@@ -47,3 +46,39 @@ dialog.onclick=e=>{if(e.target===dialog&&document.elementFromPoint(e.clientX,e.c
  const r=dialog.getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }}
+
+const mouse=matchMedia('(hover:hover) and (pointer:fine)')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+each('.social button',button=>{
+ const flip=on=>button.setAttribute('aria-pressed',String(on))
+ button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flip(true)})
+ button.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')flip(false)})
+ button.addEventListener('click',e=>{
+  if(!mouse.matches||e.pointerType==='touch'||!e.detail)flip(button.getAttribute('aria-pressed')!=='true')
+ })
+ button.onblur=()=>flip(false)
+})
+let frame,point
+document.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse'||reduced.matches)return
+ point=event
+ if(frame)return
+ frame=requestAnimationFrame(()=>{
+  frame=0
+  const {clientX:x,clientY:y,target}=point
+  const body=document.body
+  body.classList.add('tracking')
+  body.style.setProperty('--mx',x+'px')
+  body.style.setProperty('--my',y+'px')
+  body.style.setProperty('--dx',(x/innerWidth-.5)*24+'px')
+  body.style.setProperty('--dy',(y/innerHeight-.5)*18+'px')
+  const card=target.closest('article,.tools div,.certs button')
+  if(!card)return
+  const r=card.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height
+  card.style.setProperty('--px',u*100+'%')
+  card.style.setProperty('--py',v*100+'%')
+  card.style.setProperty('--rx',(0.5-v)*6+'deg')
+  card.style.setProperty('--ry',(u-0.5)*6+'deg')
+ })
+},{passive:true})
+doc.addEventListener('pointerleave',()=>document.body.classList.remove('tracking'))
