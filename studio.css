@@ -100,18 +100,20 @@ nav a:after,.actions a:after{content:"";position:absolute;bottom:-4px;inset-inli
  .filters button:hover{transform:translateY(-2px);border-color:var(--blue)}
 }
 
-/* Keep pointer coordinates in the same orientation in both languages. */
+/* Keep the hit area stationary while the two faces turn. */
 html[dir=rtl] .visual .portrait{transform:scaleX(-1)}
 html[dir=rtl] .visual .portrait img{transform:none}
 .portrait{
  pointer-events:auto;touch-action:pan-y;user-select:none;
- --cut:100%;--beam:0;--iris:0;
+ perspective:1150px;
  clip-path:polygon(1% 100%,4% 81%,10% 73%,26% 64%,35% 53%,38% 53%,32% 43%,31% 24%,35% 14%,43% 8%,50% 6%,58% 8%,65% 14%,69% 24%,69% 41%,62% 53%,66% 54%,75% 64%,90% 73%,96% 82%,99% 100%)
 }
-.portrait img,.augment{pointer-events:none}
-.augment,.augment canvas,.augment i,.augment:after{position:absolute;inset:0;width:100%;height:100%}
-.portrait>img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+
+.portrait .turn,.portrait .augment{position:absolute;inset:0;pointer-events:none}
+.turn{transform-style:preserve-3d;transition:transform .72s cubic-bezier(.42,0,.2,1)}
+.turn>img,.turn>.augment{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.visual .portrait .turn>img{transform:rotateY(0deg)}
+.turn>.augment{transform:rotateY(180deg)}
+.portrait.is-turned .turn{transform:rotateY(180deg)}
+.visual .portrait .augment img{mask:none}
 .augment{mask:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIj4KPGRlZnM+PGZpbHRlciBpZD0ic29mdCI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMi4yIi8+PC9maWx0ZXI+PC9kZWZzPgo8cGF0aCBmaWxsPSJ3aGl0ZSIgZmlsdGVyPSJ1cmwoI3NvZnQpIiBkPSJNMjMgODAwIFEzMCA3MzUgNDggNjgwIEM4MiA1OTkgMTIzIDU4MCAyMjAgNTIzIFEyMjQgNTA3IDI0MyA0OTIgTDI4MiA0NDUgUTI5MCA0MzggMzE3IDQzNiBMMzE2IDQwNyBRMjk5IDM4NiAyOTQgMzU0IFEyODAgMzU3IDI2NiAzMDYgUTI1MSAyNDkgMjc2IDI2NiBDMjYxIDIxNCAyNzggMTM5IDI5NiAxMjIgUTM5MCAxOCA0OTQgMTIwIFE1MzMgMTY2IDUyNCAyNjMgUTU1MSAyNDEgNTM2IDMwOCBRNTIzIDM1NyA1MDUgMzUzIEw0OTIgMzk2IEw0OTMgNDU3IFE1MTIgNDYxIDUyMSA0ODMgTDU0NyA1MjEgUTU2NiA1MzEgNTczIDUzOSBMNjc2IDU3OCBRNzI2IDU5OCA3NDMgNjYxIEw3NjEgNzI0IEw3NjkgODAwWiIvPgo8L3N2Zz4K) center/contain no-repeat}
-.visual .portrait .augment img{mask:none;clip-path:inset(0 0 0 var(--cut))}
-.augment i{left:var(--cut);width:2px;opacity:var(--beam);background:linear-gradient(transparent 6%,#55cbff 34%,white 54%,#50cfff 79%,transparent 97%);filter:drop-shadow(0 0 5px #0af) drop-shadow(0 0 10px #17baff)}
-.augment:after{content:"";opacity:var(--iris);background:radial-gradient(circle at 55.95% 34.2%,#c8ffff,#06caff77 1.2%,transparent 4%);mix-blend-mode:screen}
