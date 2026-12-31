@@ -99,3 +99,18 @@ nav a:after,.actions a:after{content:"";position:absolute;bottom:-4px;inset-inli
  .tools div:hover b{transform:translateY(-2px) rotate(-6deg) scale(1.1)}
  .filters button:hover{transform:translateY(-2px);border-color:var(--blue)}
 }
+
+/* Keep pointer coordinates in the same orientation in both languages. */
+html[dir=rtl] .visual .portrait{transform:scaleX(-1)}
+html[dir=rtl] .visual .portrait img{transform:none}
+.portrait{
+ pointer-events:auto;touch-action:pan-y;user-select:none;
+ --cut:100%;--beam:0;--iris:0;
+ clip-path:polygon(1% 100%,4% 81%,10% 73%,26% 64%,35% 53%,38% 53%,32% 43%,31% 24%,35% 14%,43% 8%,50% 6%,58% 8%,65% 14%,69% 24%,69% 41%,62% 53%,66% 54%,75% 64%,90% 73%,96% 82%,99% 100%)
+}
+.portrait img,.augment{pointer-events:none}
+.augment,.augment canvas,.augment i,.augment:after{position:absolute;inset:0;width:100%;height:100%}
+.augment{mask:url(assets/silhouette.svg) center/contain no-repeat}
+.visual .portrait .augment img{mask:none;clip-path:inset(0 0 0 var(--cut))}
+.augment i{left:var(--cut);width:2px;opacity:var(--beam);background:linear-gradient(transparent 6%,#55cbff 34%,white 54%,#50cfff 79%,transparent 97%);filter:drop-shadow(0 0 5px #0af) drop-shadow(0 0 10px #17baff)}
+.augment:after{content:"";opacity:var(--iris);background:radial-gradient(circle at 55.95% 34.2%,#c8ffff,#06caff77 1.2%,transparent 4%);mix-blend-mode:screen}

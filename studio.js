@@ -98,3 +98,53 @@ if('IntersectionObserver' in window && !reduced.matches){
  },{threshold:0.08})
  each('.stats>div,.tools>div,article,.row,.certs>div,main section h2',item=>reveal.observe(item))
 }
+
+// Human × AI. Only draw while the pointer-driven reveal changes.
+function bindPortrait(stage){
+ const layer=stage.querySelector('.augment img')
+ const ctx=stage.querySelector('canvas').getContext('2d')
+ const clamp=n=>Math.max(0,Math.min(1,n))
+ let level=0,target=0,raf=0,last=0
+ function render(t){
+  raf=0
+  const dt=Math.min(40,t-last||16)
+  last=t
+  level+=(target-level)*(reduced.matches?1:1-Math.exp(-dt/105))
+  if(Math.abs(level-target)<.0008)level=target
+  const x=1-level/2,beam=Math.min(1,level*6)*(1-.8*level**16)
+  stage.style.setProperty('--cut',x*100+'%')
+  stage.style.setProperty('--beam',beam)
+  stage.style.setProperty('--iris',clamp((level-.88)*18)*.64)
+  if(ctx){
+   ctx.clearRect(0,0,900,900)
+   if(!reduced.matches&&beam>0){
+    ctx.fillStyle='#85efff'
+    for(let i=0;i<42;i++){
+     const q=(i*.618+t*.00055)%1
+     ctx.globalAlpha=beam*Math.sin(q*Math.PI)*.9
+     ctx.fillRect(x*900+q*q*81,149+(i*103)%657-25*q,2+i%4,2)
+    }
+   }
+  }
+  if(target!==level)raf=requestAnimationFrame(render)
+ }
+ function seek(n){
+  target=n
+  if(!raf&&target!==level&&layer.naturalWidth)raf=requestAnimationFrame(render)
+ }
+ function follow(e){
+  const box=stage.getBoundingClientRect()
+  seek(clamp((.96-(e.clientX-box.left)/box.width)/.46))
+ }
+ const reset=()=>seek(0)
+ layer.addEventListener('load',()=>seek(target))
+ stage.addEventListener('pointerenter',follow)
+ stage.addEventListener('pointermove',follow)
+ stage.addEventListener('pointerdown',follow)
+ stage.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')reset()})
+ stage.addEventListener('pointerleave',reset)
+ stage.addEventListener('pointercancel',reset)
+ window.addEventListener('blur',reset)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
+}
+bindPortrait($('.portrait'))
