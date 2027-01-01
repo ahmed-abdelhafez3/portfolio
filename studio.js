@@ -165,13 +165,8 @@ function setupContact(){
   const url=new URL(wa?'https://wa.me/201015365084':'https://mail.google.com/mail/')
   if(wa)url.searchParams.set('text',body())
   else url.search=new URLSearchParams({view:'cm',fs:'1',to:'ahmed.abd5lhafez3@gmail.com',su:'Portfolio · '+name.value.trim(),body:body()}).toString()
-  status.textContent=tr('Press Send in the app to finish. If it did not open, copy your message or use the email address below.','اضغط إرسال في التطبيق عشان الرسالة توصل. لو التطبيق مافتحش، انسخ الرسالة واستخدم الإيميل تحت.')
+  status.textContent=tr('Press Send in the app to finish. If it did not open, use the email address below.','اضغط إرسال في التطبيق عشان الرسالة توصل. لو التطبيق مافتحش، استخدم الإيميل تحت.')
   window.open(url.href,'_blank','noopener,noreferrer')
- }
- $('#copyNote').onclick=async()=>{
-  if(!note.value.trim()){note.focus();return}
-  try{await navigator.clipboard.writeText(body());status.textContent=tr('Message copied. Paste it in your email app.','اتنسخت الرسالة. الصقها في تطبيق البريد.')}
-  catch{note.select();status.textContent=tr('Copy the selected text manually.','انسخ النص المحدد يدويًا.')}
  }
 }
 setupContact()
