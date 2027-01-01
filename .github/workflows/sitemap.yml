@@ -1,0 +1,53 @@
+name: Verify public sitemap
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sitemap.yml']
+permissions: {}
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validate deployed URLs, status codes and crawl access
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from urllib.robotparser import RobotFileParser
+          from xml.etree import ElementTree as ET
+          root = 'https://ahmed-abdelhafez3.github.io/'
+          base = root + 'portfolio/'
+          def get(url):
+              with urlopen(url, timeout=12) as response:
+                  mime = response.headers.get_content_type()
+                  print(url, response.status, mime, response.url)
+                  assert response.url == url and response.status == 200
+                  assert 'noindex' not in response.headers.get('X-Robots-Tag', '').lower()
+                  return response.read().decode('utf-8-sig'), mime
+          try:
+              body, _ = get(root + 'robots.txt')
+          except HTTPError as err:
+              print('root robots.txt',err.code)
+              if err.code != 404:
+                  raise
+              body = ''
+          robots = RobotFileParser()
+          robots.parse(body.splitlines())
+          print('Sitemap directives', robots.site_maps())
+          xml, mime = get(base + 'sitemap.xml')
+          assert mime in ('text/xml', 'application/xml')
+          urls = [e.text for e in ET.fromstring(xml).findall('{*}url/{*}loc')]
+          assert len(urls) == len(set(urls)) == 8
+          assert all(u.startswith(base) for u in urls)
+          for url in urls + [base+'sitemap.xml',base+'feed.xml',base+'sitemap.txt']:
+              assert robots.can_fetch('Googlebot', url), url
+          for url in urls:
+              page, mime = get(url)
+              assert mime == 'text/html' and 'rel="canonical" href="'+url+'"' in page
+          assert set(get(base+'sitemap.txt')[0].splitlines()) == set(urls)
+          feed = ET.fromstring(get(base+'feed.xml')[0])
+          assert {i.text for i in feed.findall('channel/item/link')} == set(urls)
+          print('All eight live URLs match across all three formats')
+          PY
