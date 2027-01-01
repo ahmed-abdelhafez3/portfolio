@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Ahmed Nasser Abdelhafez | Data analysis projects</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/</link>
+<atom:link href="https://ahmed-abdelhafez3.github.io/portfolio/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Data analysis projects and dashboards in English and Arabic by Ahmed Nasser Abdelhafez — أحمد ناصر عبد الحافظ.</description>
+<item>
+<title>Ahmed Nasser Abdelhafez | Data Analyst in Egypt · Power BI &amp; SQL</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/</guid>
+<description>Explore Ahmed Nasser Abdelhafez’s data analysis portfolio. See how he uses Power BI, SQL, Python and Excel to analyze sales, customer behavior and bookings.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Orbit · Space tourism booking analysis | Power BI | Ahmed Nasser Abdelhafez</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/work/orbit/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/work/orbit/</guid>
+<description>Of 10,000 bookings, 6,506 were confirmed. I used SQL to check booking status and Power BI to compare demand across destinations and cabin classes.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Blinkit · Grocery delivery analysis | Power BI | Ahmed Nasser Abdelhafez</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/work/blinkit/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/work/blinkit/</guid>
+<description>The dashboard tracks 50,000 orders with a combined order value of 232.27 million and an average rating of 4.05. I compared delivery, product and stock data in Power BI.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Bike Buyers · Customer purchase analysis | Excel | Ahmed Nasser Abdelhafez</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/work/bike-buyers/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/work/bike-buyers/</guid>
+<description>In a sample of 1,000 customers, 481 bought a bike. I used an Excel dashboard to explore how the purchase rate varies with commute distance, age and income.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>أحمد ناصر عبد الحافظ | محلل بيانات في مصر · Power BI وSQL</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/ar/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/ar/</guid>
+<description>استكشف مشاريع أحمد ناصر عبد الحافظ، محلل بيانات في مصر. تحليل المبيعات وسلوك العملاء والحجوزات باستخدام باور بي آي وSQL وبايثون وإكسل.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Orbit · تحليل حجوزات السياحة الفضائية | Power BI | أحمد ناصر عبد الحافظ</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/ar/work/orbit/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/ar/work/orbit/</guid>
+<description>من بين ١٠ آلاف حجز، اتأكد ٦٬٥٠٦ حجز. راجعت حالات الحجز باستخدام SQL وقارنت الطلب على الوجهات وفئات المقاعد باستخدام Power BI.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Blinkit · تحليل طلبات التوصيل | Power BI | أحمد ناصر عبد الحافظ</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/ar/work/blinkit/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/ar/work/blinkit/</guid>
+<description>لوحة Power BI بتعرض ٥٠ ألف طلب بقيمة إجمالية ٢٣٢٫٢٧ مليون ومتوسط تقييم ٤٫٠٥. قارنت أداء التوصيل بتوفر المنتجات وحركة المخزون.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+<item>
+<title>Bike Buyers · تحليل قرارات شراء الدراجات | Excel | أحمد ناصر عبد الحافظ</title>
+<link>https://ahmed-abdelhafez3.github.io/portfolio/ar/work/bike-buyers/</link>
+<guid isPermaLink="true">https://ahmed-abdelhafez3.github.io/portfolio/ar/work/bike-buyers/</guid>
+<description>من كل ١٬٠٠٠ عميل في العينة، اشترى ٤٨١ دراجة. استخدمت لوحة إكسل تفاعلية لدراسة اختلاف نسبة الشراء حسب مسافة التنقل والسن والدخل.</description>
+<pubDate>Fri, 01 Jan 2027 19:20:02 GMT</pubDate>
+</item>
+</channel>
+</rss>
