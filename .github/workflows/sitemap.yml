@@ -14,7 +14,6 @@ jobs:
         run: |
           python3 - <<'PY'
           from urllib.request import urlopen
-          from urllib.error import HTTPError
           from urllib.robotparser import RobotFileParser
           from xml.etree import ElementTree as ET
           root = 'https://ahmed-abdelhafez3.github.io/'
@@ -26,25 +25,29 @@ jobs:
                   assert response.url == url and response.status == 200
                   assert 'noindex' not in response.headers.get('X-Robots-Tag', '').lower()
                   return response.read().decode('utf-8-sig'), mime
-          try:
-              body, _ = get(root + 'robots.txt')
-          except HTTPError as err:
-              print('root robots.txt',err.code)
-              if err.code != 404:
-                  raise
-              body = ''
+          body, kind = get(root + 'robots.txt')
+          assert kind == 'text/plain'
           robots = RobotFileParser()
           robots.parse(body.splitlines())
           print('Sitemap directives', robots.site_maps())
+          ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          assert base + 'sitemap.xml' in (robots.site_maps() or [])
+          index, index_mime = get(root + 'sitemap.xml')
+          assert index_mime in ('text/xml', 'application/xml')
+          tree = ET.fromstring(index)
+          assert tree.tag == ns + 'sitemapindex'
+          assert tree.findtext(ns + 'sitemap/' + ns + 'loc') == base + 'sitemap.xml'
           xml, mime = get(base + 'sitemap.xml')
           assert mime in ('text/xml', 'application/xml')
-          urls = [e.text for e in ET.fromstring(xml).findall('{*}url/{*}loc')]
+          assert ET.fromstring(xml).tag == ns + 'urlset'
+          urls = [e.text for e in ET.fromstring(xml).findall(ns+'url/'+ns+'loc')]
           assert len(urls) == len(set(urls)) == 8
           assert all(u.startswith(base) for u in urls)
-          for url in urls + [base+'sitemap.xml',base+'feed.xml',base+'sitemap.txt']:
+          for url in urls + [root+'sitemap.xml',base+'sitemap.xml',base+'feed.xml',base+'sitemap.txt']:
               assert robots.can_fetch('Googlebot', url), url
           for url in urls:
               page, mime = get(url)
+              assert 'noindex' not in page.lower()
               assert mime == 'text/html' and 'rel="canonical" href="'+url+'"' in page
           assert set(get(base+'sitemap.txt')[0].splitlines()) == set(urls)
           feed = ET.fromstring(get(base+'feed.xml')[0])
