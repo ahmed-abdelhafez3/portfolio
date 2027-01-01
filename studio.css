@@ -115,3 +115,7 @@ html[dir=rtl] .visual .portrait img{transform:none}
 .visual .portrait .augment img{mask:none;clip-path:inset(0 0 0 var(--cut))}
 .augment i{left:var(--cut);width:2px;opacity:var(--beam);background:linear-gradient(transparent 6%,#55cbff 34%,white 54%,#50cfff 79%,transparent 97%);filter:drop-shadow(0 0 5px #0af) drop-shadow(0 0 10px #17baff)}
 .augment:after{content:"";opacity:var(--iris);background:radial-gradient(circle at 55.95% 34.2%,#c8ffff,#06caff77 1.2%,transparent 4%);mix-blend-mode:screen}
+
+#compose{min-width:0}#compose p,#compose>a{font-size:14px}#compose>a{color:var(--blue);width:fit-content;overflow-wrap:anywhere}
+.channels{display:flex;flex-wrap:wrap;gap:8px}.channels button{flex:auto;padding:12px 10px}.channels button:not(:first-child){background:var(--panel);color:var(--fg)}
+#delivery:empty{display:none}#delivery{color:var(--fg)}
