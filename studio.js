@@ -156,17 +156,55 @@ function setupContact(){
  const tr=(en,ar)=>doc.lang==='ar'?ar:en
  const body=()=>[note.value.trim(),'',[name.value.trim(),reply.value.trim()].filter(Boolean).join(' · ')].join('\n')
  form.oninput=()=>{status.textContent='';name.setCustomValidity('');note.setCustomValidity('')}
- form.onsubmit=e=>{
+ let sending=false
+ form.onsubmit=async e=>{
   e.preventDefault()
+  if(sending)return
   for(const field of [name,note])if(!field.value.trim()){
    field.setCustomValidity(tr('Please enter text.','اكتب نص في الخانة.'));field.reportValidity();return
   }
-  const wa=e.submitter?.value==='wa'
-  const url=new URL(wa?'https://wa.me/201015365084':'https://mail.google.com/mail/')
-  if(wa)url.searchParams.set('text',body())
-  else url.search=new URLSearchParams({view:'cm',fs:'1',to:'ahmed.abd5lhafez3@gmail.com',su:'Portfolio · '+name.value.trim(),body:body()}).toString()
-  status.textContent=tr('Press Send in the app to finish. If it did not open, use the email address below.','اضغط إرسال في التطبيق عشان الرسالة توصل. لو التطبيق مافتحش، استخدم الإيميل تحت.')
-  window.open(url.href,'_blank','noopener,noreferrer')
+  status.dataset.state=''
+  if(e.submitter?.value==='wa'){
+   const url=new URL('https://wa.me/201015365084')
+   url.searchParams.set('text',body())
+   status.textContent=tr('Press Send in WhatsApp to finish.','اضغط إرسال في واتساب عشان تكمل.')
+   window.open(url.href,'_blank','noopener,noreferrer')
+   return
+  }
+  if($('#botcheck').checked)return
+  const payload={
+   access_key:'7525fc68-9910-4ce0-a3af-b94e825bf5c9',
+   subject:'Portfolio | New message',
+   from_name:'Ahmed Nasser Portfolio',
+   name:name.value.trim(), message:note.value.trim()
+  }
+  if(reply.value.trim())payload.email=reply.value.trim()
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),20000)
+  const busy=value=>{
+   sending=value
+   for(const field of [name,reply,note])field.readOnly=value
+   for(const button of form.querySelectorAll('button'))button.disabled=value
+  }
+  busy(true)
+  status.textContent=tr('Sending…','جاري الإرسال…')
+  try{
+   const response=await fetch('https://api.web3forms.com/submit',{
+    method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify(payload),signal:controller.signal
+   })
+   const data=await response.json()
+   if(!response.ok||data.success!==true)throw Error('Unconfirmed')
+   form.reset()
+   status.dataset.state='sent'
+   status.textContent=tr('Message sent. Thank you!','تم إرسال رسالتك بنجاح. شكرًا ليك!')
+  }catch{
+   status.dataset.state='error'
+   status.textContent=tr('We couldn’t confirm sending. Your message is still here. Check your connection or use WhatsApp.','مقدرناش نأكد الإرسال. رسالتك لسه موجودة. راجع اتصالك أو استخدم واتساب.')
+  }finally{
+   clearTimeout(timer)
+   busy(false)
+  }
  }
 }
 setupContact()

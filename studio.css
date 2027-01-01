@@ -119,3 +119,7 @@ html[dir=rtl] .visual .portrait img{transform:none}
 #compose{min-width:0}#compose p,#compose>a{font-size:14px}#compose>a{color:var(--blue);width:fit-content;overflow-wrap:anywhere}
 .channels{display:flex;flex-wrap:wrap;gap:8px}.channels button{flex:auto;padding:12px 10px}.channels button:not(:first-child){background:var(--panel);color:var(--fg)}
 #delivery:empty{display:none}#delivery{color:var(--fg)}
+
+.channels button:disabled{opacity:.7;cursor:wait}
+#delivery[data-state="sent"]{color:var(--blue);font-weight:600}
+#delivery[data-state="error"]{border-inline-start:3px solid #dd7958;padding-inline-start:10px}
