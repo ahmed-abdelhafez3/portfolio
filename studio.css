@@ -3,7 +3,7 @@
 :root.light{--glow:88 148 202;--bg:#f8fafc;--fg:#111823;--panel:white;--soft:#424f62;--blue:#214f84;--line:#bfcee0;color-scheme:light}
 body{margin:auto;width:min(1160px,90%);background:var(--bg);color:var(--fg);font:16px/1.55 Arial,sans-serif}
 a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer;background:none;border:0;padding:0;transition:.22s}
-a:hover,button:hover,b,small,.actions a,.certs a{color:var(--blue)}
+a:where(:hover),button:where(:hover),b,small,.actions a,.certs a{color:var(--blue)}
 header,nav,aside,footer,.actions,.cta,.filters,.row,.role{display:flex;align-items:center;gap:18px}
 header,footer,.actions{justify-content:space-between}header{height:84px;position:relative;z-index:2}
 .logo{font:bold 32px Arial;letter-spacing:-2px}nav{gap:clamp(16px,2.5vw,40px);font-size:14px}aside{border:1px solid var(--line);border-radius:30px;padding:5px 16px;font-size:15px}#menu{display:none}
@@ -12,7 +12,8 @@ section,.stats{border-bottom:1px solid var(--line);padding:48px 0}
 .copy{animation:enter .8s ease both}.copy small,.role{text-transform:uppercase;font-size:15px;letter-spacing:.21em}.copy small{color:var(--fg);font-weight:bold}.role{margin-top:5px;color:var(--soft);font-size:13px}.role:after{content:'';background:linear-gradient(90deg,var(--blue),transparent);height:1px;width:135px}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,4.95vw,65px);line-height:1.04;letter-spacing:-.055em;margin:27px 0 15px}h2{font-size:clamp(31px,3vw,41px);letter-spacing:-.045em;line-height:1.2;margin-bottom:26px}
 p{color:var(--soft)}.hero p{max-width:445px;font-size:18px}.cta{margin-top:30px;gap:12px}.cta a,form button,.filters button,dialog .actions button{border:1px solid var(--line);border-radius:9px;padding:12px 20px;font-size:14px;font-weight:bold}
-.cta a:first-child,form button,form button:hover,.filters [aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.cta a:first-child,form button,.filters [aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.filters button,.channels button{transition-property:transform,box-shadow,border-color}
 .cta a:hover,form button:hover{transform:translateY(-3px);box-shadow:0 5px 24px #679dde33}
 .visual{position:absolute;inset:0 0 0 auto;width:49%;z-index:-1;overflow:hidden;pointer-events:none}
 .visual:before{content:'';position:absolute;inset:6% 0;background:radial-gradient(var(--blue) .85px,transparent 1px) 0 0/12px 12px;opacity:.42;mask-image:radial-gradient(ellipse,black,transparent 73%);animation:float 7s infinite alternate}
