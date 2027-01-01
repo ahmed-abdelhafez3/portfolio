@@ -154,7 +154,21 @@ function setupContact(){
  if(!form)return
  const name=$('#sender'),reply=$('#reply'),note=$('#note'),status=$('#delivery')
  const tr=(en,ar)=>doc.lang==='ar'?ar:en
- const body=()=>[note.value.trim(),'',[name.value.trim(),reply.value.trim()].filter(Boolean).join(' · ')].join('\n')
+ const gmail=$('#gmailMode'),wa=$('#waMode'),send=$('#sendContact')
+ let whatsapp=false
+ function choose(useWhatsApp){
+  whatsapp=useWhatsApp
+  gmail.setAttribute('aria-pressed',String(!whatsapp))
+  wa.setAttribute('aria-pressed',String(whatsapp))
+  reply.hidden=reply.disabled=whatsapp
+  reply.required=!whatsapp
+  send.textContent=whatsapp?tr('Open WhatsApp ↗','فتح واتساب ↗'):tr('Send to Gmail','إرسال إلى Gmail')
+  status.textContent=''
+  status.dataset.state=''
+ }
+ gmail.onclick=()=>choose(false)
+ wa.onclick=()=>choose(true)
+ choose(false)
  form.oninput=()=>{status.textContent='';name.setCustomValidity('');note.setCustomValidity('')}
  let sending=false
  form.onsubmit=async e=>{
@@ -164,9 +178,9 @@ function setupContact(){
    field.setCustomValidity(tr('Please enter text.','اكتب نص في الخانة.'));field.reportValidity();return
   }
   status.dataset.state=''
-  if(e.submitter?.value==='wa'){
+  if(whatsapp){
    const url=new URL('https://wa.me/201015365084')
-   url.searchParams.set('text',body())
+   url.searchParams.set('text',note.value.trim()+'\n\n'+name.value.trim())
    status.textContent=tr('Press Send in WhatsApp to finish.','اضغط إرسال في واتساب عشان تكمل.')
    window.open(url.href,'_blank','noopener,noreferrer')
    return
@@ -178,7 +192,8 @@ function setupContact(){
    from_name:'Ahmed Nasser Portfolio',
    name:name.value.trim(), message:note.value.trim()
   }
-  if(reply.value.trim())payload.email=reply.value.trim()
+  if(!reply.reportValidity())return
+  payload.email=reply.value.trim()
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),20000)
   const busy=value=>{
