@@ -8,8 +8,17 @@ async function check(page,label){
   for(const el of document.querySelectorAll('a,button,small,strong,h1,h2,h3,p,span,input,textarea,figcaption,section,.tools div')){
    const r=el.getBoundingClientRect(),s=getComputedStyle(el)
    if(!r.width||el.closest('.social button span'))continue
-   if(r.left< -1||r.right>width+1||el.scrollWidth>el.clientWidth+2&&s.display!=='inline'&&!el.matches('input,textarea')||s.visibility==='hidden'||s.opacity==='0'||s.color===s.backgroundColor)
+   if(r.left< -1||r.right>width+1||el.scrollWidth>el.clientWidth+2&&s.display!=='inline'&&!el.matches('input,textarea,.certs button>span:has(img)')||s.visibility==='hidden'||s.opacity==='0'||s.color===s.backgroundColor)
     problems.push(el.tagName+' '+el.textContent.trim().slice(0,24)+' '+[r.left,r.right,el.scrollWidth,el.clientWidth])
+  }
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+  for(let n=walker.nextNode();n;n=walker.nextNode()){
+   if(!n.textContent.trim()||n.parentElement.closest('script,style,svg,textarea,.social button'))continue
+   const range=document.createRange()
+   range.selectNodeContents(n)
+   for(const box of range.getClientRects()){
+    if(box.width&&(box.left< -1||box.right>width+1)) problems.push('text '+n.textContent.slice(0,35))
+   }
   }
   return problems
  })
@@ -36,6 +45,13 @@ async function run(browser,lang,light){
   await size(320,568)
  }
  await resize()
+ await size(844,390)
+ await tap('#menu');await audit('landscape menu')
+ await tap('nav a:last-child');assert(page.url().endsWith('#contact'))
+ await size(320,568)
+ await tap('.cta a:first-child');assert(page.url().endsWith('#projects'))
+ const download=page.waitForEvent('download',{timeout:5000})
+ await tap('a[download]');assert.match((await download).suggestedFilename(),/pdf$/i)
  for(const a of await page.locator('nav a').all()){
   await tap('#menu');await audit('menu');await a.tap()
   assert.equal(await visible('nav'),false)
@@ -69,6 +85,10 @@ async function run(browser,lang,light){
  await tap('footer a');assert(page.url().endsWith('#home'))
  for(const slug of ['orbit','blinkit','bike-buyers']){
   await page.goto(origin+lang+'work/'+slug+'/');await resize()
+  for(const link of await page.locator('figure a').all()){
+   const res=await page.request.get(await link.evaluate(a=>a.href))
+   assert(res.ok()&&res.headers()['content-type'].startsWith('image/'));await res.dispose()
+  }
  }
  console.log(label,'finished')
  await page.close()

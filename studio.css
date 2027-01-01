@@ -124,3 +124,24 @@ html[dir=rtl] .visual .portrait img{transform:none}
 #compose button:disabled{opacity:.7;cursor:wait}
 #delivery[data-state="sent"]{color:var(--blue);font-weight:600}
 #delivery[data-state="error"]{border-inline-start:3px solid #dd7958;padding-inline-start:10px}
+
+@media(max-width:950px){
+ aside{gap:2px;padding:1px 5px}
+ aside a,aside button,#menu{display:grid;place-items:center;min-width:44px;min-height:44px}
+ #theme,#menu{font-size:20px}
+ nav.open{top:100%;z-index:3;gap:0;padding:8px 18px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain}
+ nav a,.filters button,.actions :is(button,a),.certs a,.social a,footer a,.close,.cta a{display:inline-flex;align-items:center;min-height:44px}
+ .close,.filters button{min-width:44px;justify-content:center}
+ .cta,footer{flex-wrap:wrap;row-gap:6px}
+ .cta a,form button{min-height:46px}
+ h1,h2,h3,.row,article,dialog,.certs button,.cta a,footer{overflow-wrap:anywhere}
+ .grid>*,.certs>*,.row>*,.tools>*,form>*{min-width:0}
+ .social a{justify-content:center}
+ .social button{margin-bottom:0}
+ .stage img{max-height:54dvh}
+}
+@media(max-width:740px){
+ nav.open{max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px)}
+ .cta a{flex:1 1 125px;justify-content:center;padding:10px 6px}
+ .row{gap:5px}
+}
