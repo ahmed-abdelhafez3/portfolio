@@ -76,6 +76,83 @@
       ],
       "destination": "https://ahmed-abdelhafez3.github.io/portfolio/ar/work/:path*",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/ar",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/work/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ar/work/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-ahmed-abdelhafez3.vercel.app"
+        }
+      ],
+      "destination": "https://ahmed-abdelhafez3.github.io/portfolio/ar/work/:path*",
+      "permanent": true
     }
   ]
 }
